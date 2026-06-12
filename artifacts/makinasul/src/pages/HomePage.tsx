@@ -228,30 +228,81 @@ export default function HomePage() {
                 Parcerias estratégicas com os maiores fabricantes do mundo.
               </p>
             </div>
-            
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-24">
-              <div className="bg-white p-8 rounded-xl shadow-sm border border-border">
-                <h3 className="text-xl font-bold text-center mb-8 border-b pb-4">Marcas Autorizadas</h3>
-                <div className="flex flex-col items-center gap-8">
-                  <div className="text-4xl font-black text-primary tracking-widest uppercase bg-gray-50 px-8 py-4 rounded w-full text-center">MAKITA</div>
-                  <div className="flex flex-wrap justify-center gap-6">
-                    <span className="text-xl font-bold text-gray-700">Bosch</span>
-                    <span className="text-xl font-bold text-gray-700">Skil</span>
-                    <span className="text-xl font-bold text-gray-700">Dremel</span>
+
+            {/* Authorized Brands */}
+            <div className="mb-10">
+              <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground text-center mb-6">Marcas Autorizadas</p>
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                {/* Makita — primary brand */}
+                <div className="col-span-2 md:col-span-1 group cursor-pointer rounded-xl overflow-hidden shadow-sm border border-border hover:shadow-md transition-all hover:-translate-y-0.5">
+                  <div className="flex flex-col items-center justify-center py-8 px-6 h-full" style={{ background: "linear-gradient(135deg, #e4003a 0%, #b0002e 100%)" }}>
+                    <span className="text-white font-black text-3xl tracking-[0.2em] uppercase">MAKITA</span>
+                    <span className="text-white/70 text-xs mt-1 font-medium">Distribuidor Autorizado</span>
+                  </div>
+                </div>
+                {/* Bosch */}
+                <div className="group cursor-pointer rounded-xl overflow-hidden shadow-sm border border-border hover:shadow-md transition-all hover:-translate-y-0.5">
+                  <div className="flex flex-col items-center justify-center py-8 px-6 h-full" style={{ background: "linear-gradient(135deg, #005691 0%, #003d6b 100%)" }}>
+                    <span className="text-white font-black text-2xl italic">Bosch</span>
+                    <span className="text-white/70 text-xs mt-1 font-medium">Professional</span>
+                  </div>
+                </div>
+                {/* Skil */}
+                <div className="group cursor-pointer rounded-xl overflow-hidden shadow-sm border border-border hover:shadow-md transition-all hover:-translate-y-0.5">
+                  <div className="flex flex-col items-center justify-center py-8 px-6 h-full" style={{ background: "linear-gradient(135deg, #ee2520 0%, #b51b18 100%)" }}>
+                    <span className="text-white font-black text-2xl tracking-widest">SKIL</span>
+                    <span className="text-white/70 text-xs mt-1 font-medium">Tools</span>
+                  </div>
+                </div>
+                {/* Dremel */}
+                <div className="group cursor-pointer rounded-xl overflow-hidden shadow-sm border border-border hover:shadow-md transition-all hover:-translate-y-0.5">
+                  <div className="flex flex-col items-center justify-center py-8 px-6 h-full bg-[#1a1a1a]">
+                    <span className="font-black text-2xl tracking-wide" style={{ color: "#00a651" }}>Dremel</span>
+                    <span className="text-white/50 text-xs mt-1 font-medium">Rotary Tools</span>
                   </div>
                 </div>
               </div>
-              
-              <div className="bg-white p-8 rounded-xl shadow-sm border border-border">
-                <h3 className="text-xl font-bold text-center mb-8 border-b pb-4">Marcas Parceiras</h3>
-                <div className="flex flex-wrap justify-center items-center gap-x-8 gap-y-6">
-                  <span className="text-lg font-semibold text-gray-600">DeWalt</span>
-                  <span className="text-lg font-semibold text-gray-600">Stanley</span>
-                  <span className="text-lg font-semibold text-gray-600">Black+Decker</span>
-                  <span className="text-lg font-semibold text-gray-600">Industrial</span>
-                  <span className="text-lg font-semibold text-gray-600">Bracol</span>
-                  <span className="text-lg font-semibold text-gray-600">Kadesh</span>
-                  <span className="text-lg font-semibold text-gray-600">Tyrolit</span>
+            </div>
+
+            {/* Partner Brands */}
+            <div>
+              <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground text-center mb-6">Marcas Parceiras</p>
+              <div className="grid grid-cols-3 md:grid-cols-6 gap-3">
+                {/* DeWalt */}
+                <div className="group cursor-pointer rounded-xl overflow-hidden shadow-sm border border-border hover:shadow-md transition-all hover:-translate-y-0.5">
+                  <div className="flex flex-col items-center justify-center py-5 px-3 h-full" style={{ background: "linear-gradient(135deg, #febd00 0%, #d9a100 100%)" }}>
+                    <span className="font-black text-sm tracking-widest text-[#1a1a1a] uppercase">DeWalt</span>
+                  </div>
+                </div>
+                {/* Stanley */}
+                <div className="group cursor-pointer rounded-xl overflow-hidden shadow-sm border border-border hover:shadow-md transition-all hover:-translate-y-0.5">
+                  <div className="flex flex-col items-center justify-center py-5 px-3 h-full" style={{ background: "linear-gradient(135deg, #f7b500 0%, #d9a100 100%)" }}>
+                    <span className="font-black text-sm tracking-widest text-[#1a1a1a] uppercase">Stanley</span>
+                  </div>
+                </div>
+                {/* Black+Decker */}
+                <div className="group cursor-pointer rounded-xl overflow-hidden shadow-sm border border-border hover:shadow-md transition-all hover:-translate-y-0.5">
+                  <div className="flex flex-col items-center justify-center py-5 px-3 h-full" style={{ background: "linear-gradient(135deg, #e8640c 0%, #c0520a 100%)" }}>
+                    <span className="font-black text-[11px] tracking-wide text-white uppercase leading-tight text-center">Black+<br/>Decker</span>
+                  </div>
+                </div>
+                {/* Tyrolit */}
+                <div className="group cursor-pointer rounded-xl overflow-hidden shadow-sm border border-border hover:shadow-md transition-all hover:-translate-y-0.5">
+                  <div className="flex flex-col items-center justify-center py-5 px-3 h-full" style={{ background: "linear-gradient(135deg, #cc0000 0%, #990000 100%)" }}>
+                    <span className="font-black text-sm tracking-wider text-white uppercase">Tyrolit</span>
+                  </div>
+                </div>
+                {/* Bracol */}
+                <div className="group cursor-pointer rounded-xl overflow-hidden shadow-sm border border-border hover:shadow-md transition-all hover:-translate-y-0.5">
+                  <div className="flex flex-col items-center justify-center py-5 px-3 h-full" style={{ background: "linear-gradient(135deg, #004b87 0%, #003666 100%)" }}>
+                    <span className="font-black text-sm tracking-wider text-white uppercase">Bracol</span>
+                  </div>
+                </div>
+                {/* Industrial / Kadesh */}
+                <div className="group cursor-pointer rounded-xl overflow-hidden shadow-sm border border-border hover:shadow-md transition-all hover:-translate-y-0.5">
+                  <div className="flex flex-col items-center justify-center py-5 px-3 h-full bg-gray-800">
+                    <span className="font-black text-[11px] tracking-wide text-white uppercase leading-tight text-center">Industrial<br/>Kadesh</span>
+                  </div>
                 </div>
               </div>
             </div>

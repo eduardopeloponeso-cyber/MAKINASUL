@@ -7,6 +7,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Search, ChevronDown, ChevronRight, MessageCircle, ArrowLeft, ArrowRight } from "lucide-react";
 import { produtos, categorias } from "@/data/produtos";
+import { ProductImage } from "@/components/ProductImage";
 
 export default function CatalogPage() {
   const [location] = useLocation();
@@ -278,12 +279,17 @@ export default function CatalogPage() {
 
                   return (
                     <Card key={produto.id} className="overflow-hidden hover:shadow-md transition-shadow bg-white flex flex-col">
-                      <div className="relative aspect-video bg-gray-50 flex items-center justify-center p-6 border-b border-border">
-                        <div className="text-4xl font-black text-gray-200 uppercase rotate-[-10deg]">
-                          {produto.marca}
-                        </div>
+                      <div className="relative aspect-video border-b border-border overflow-hidden">
+                        <ProductImage
+                          codigo={produto.codigo}
+                          marca={produto.marca}
+                          categoria={produto.categoria}
+                          nome={produto.nome}
+                          className="w-full h-full"
+                          size="card"
+                        />
                         {search.trim() && (
-                          <div className="absolute top-3 left-3 bg-white/90 backdrop-blur-sm px-2.5 py-1 rounded text-xs font-medium text-gray-700 shadow-sm border border-gray-200">
+                          <div className="absolute top-3 left-3 bg-white/90 backdrop-blur-sm px-2.5 py-1 rounded text-xs font-medium text-gray-700 shadow-sm border border-gray-200 z-10">
                             {subLabel}
                           </div>
                         )}

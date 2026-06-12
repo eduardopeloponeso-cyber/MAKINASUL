@@ -4,6 +4,7 @@ import { Footer } from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft, MessageCircle, CheckCircle2, ChevronRight } from "lucide-react";
 import { produtos, categorias } from "@/data/produtos";
+import { ProductImage } from "@/components/ProductImage";
 import NotFound from "@/pages/not-found";
 
 export default function ProductPage() {
@@ -43,11 +44,16 @@ export default function ProductPage() {
 
         <div className="bg-white rounded-2xl border border-border shadow-sm overflow-hidden">
           <div className="flex flex-col md:flex-row">
-            {/* Image Placeholder */}
-            <div className="md:w-1/2 bg-gray-50 flex items-center justify-center p-12 border-b md:border-b-0 md:border-r border-border min-h-[400px]">
-              <div className="text-6xl md:text-8xl font-black text-gray-200 uppercase rotate-[-10deg]">
-                {produto.marca}
-              </div>
+            {/* Product Image */}
+            <div className="md:w-1/2 border-b md:border-b-0 md:border-r border-border min-h-[400px] overflow-hidden">
+              <ProductImage
+                codigo={produto.codigo}
+                marca={produto.marca}
+                categoria={produto.categoria}
+                nome={produto.nome}
+                className="w-full h-full min-h-[400px]"
+                size="detail"
+              />
             </div>
 
             {/* Content */}
