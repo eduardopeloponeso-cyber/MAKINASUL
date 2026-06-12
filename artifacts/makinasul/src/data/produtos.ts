@@ -68,6 +68,14 @@ export const produtos: Produto[] = [
   { id: "dc18rc", codigo: "DC18RC", nome: "Carregador Makita DC18RC", marca: "Makita", categoria: "acessorios", descricao: "Carregador Rápido 18V", especificacoes: [], vantagens: [] },
   // OUTDOOR
   { id: "dmr115", codigo: "DMR115", nome: "Makita Rádio DMR115", marca: "Makita", categoria: "outdoor", descricao: "Rádio de Canteiro", especificacoes: [], vantagens: [] },
+  // ABRASIVOS
+  { id: "tyrolit-disco-corte-4p", codigo: "TYR-DC-4P", nome: "Tyrolit Disco de Corte 4.1/2\"", marca: "Tyrolit", categoria: "abrasivos", descricao: "Disco de Corte para Inox e Aço 115mm x 1,0mm", especificacoes: ["Diâmetro: 115mm", "Espessura: 1,0mm", "Furo: 22,23mm", "Aplicação: Inox e Aço"], vantagens: ["Alta durabilidade", "Corte preciso e veloz", "Para uso em esmerilhadeiras angulares"] },
+  { id: "tyrolit-disco-corte-7", codigo: "TYR-DC-7", nome: "Tyrolit Disco de Corte 7\"", marca: "Tyrolit", categoria: "abrasivos", descricao: "Disco de Corte para Aço Carbono 180mm x 1,6mm", especificacoes: ["Diâmetro: 180mm", "Espessura: 1,6mm", "Furo: 22,23mm"], vantagens: ["Resistência elevada", "Acabamento sem rebarbas", "Alta produtividade"] },
+  { id: "tyrolit-disco-desbaste-4p", codigo: "TYR-DD-4P", nome: "Tyrolit Disco de Desbaste 4.1/2\"", marca: "Tyrolit", categoria: "abrasivos", descricao: "Disco de Desbaste para Aço 115mm x 6,0mm", especificacoes: ["Diâmetro: 115mm", "Espessura: 6,0mm", "Furo: 22,23mm"], vantagens: ["Alta taxa de remoção de material", "Vida útil prolongada"] },
+  { id: "tyrolit-disco-desbaste-7", codigo: "TYR-DD-7", nome: "Tyrolit Disco de Desbaste 7\"", marca: "Tyrolit", categoria: "abrasivos", descricao: "Disco de Desbaste para Aço 180mm x 6,0mm", especificacoes: ["Diâmetro: 180mm", "Espessura: 6,0mm", "Furo: 22,23mm"], vantagens: ["Alta taxa de remoção de material", "Agressividade controlada"] },
+  { id: "tyrolit-flap-disc-4p", codigo: "TYR-FD-4P", nome: "Tyrolit Flap Disc 4.1/2\"", marca: "Tyrolit", categoria: "abrasivos", descricao: "Disco Flap para Acabamento e Desbaste 115mm Grão 60", especificacoes: ["Diâmetro: 115mm", "Grão: 60", "Furo: 22,23mm"], vantagens: ["Acabamento superficial de alta qualidade", "Combina desbaste e acabamento"] },
+  { id: "tyrolit-flap-disc-7", codigo: "TYR-FD-7", nome: "Tyrolit Flap Disc 7\"", marca: "Tyrolit", categoria: "abrasivos", descricao: "Disco Flap para Acabamento e Desbaste 180mm Grão 60", especificacoes: ["Diâmetro: 180mm", "Grão: 60", "Furo: 22,23mm"], vantagens: ["Longa vida útil", "Excelente acabamento em metal e aço inox"] },
+  { id: "tyrolit-rebolo-bench", codigo: "TYR-RB-200", nome: "Tyrolit Rebolo para Moto Esmeril", marca: "Tyrolit", categoria: "abrasivos", descricao: "Rebolo para Moto Esmeril de Bancada 200mm x 25mm", especificacoes: ["Diâmetro: 200mm", "Largura: 25mm", "Furo: 32mm", "Grão: A46"], vantagens: ["Ideal para afiação de ferramentas", "Grão uniforme para acabamento preciso"] },
   // CALÇADOS
   { id: "bracol-bico-pvc", codigo: "BRACOL-PVC", nome: "Bracol Bico PVC", marca: "Bracol", categoria: "calcados", descricao: "Calçado de Segurança Bico PVC", especificacoes: [], vantagens: [] },
   { id: "bracol-nobuck-ca", codigo: "BRACOL-NOBUCK", nome: "Bracol Nobuck CA", marca: "Bracol", categoria: "calcados", descricao: "Calçado de Segurança Nobuck", especificacoes: [], vantagens: [] },
@@ -84,5 +92,6 @@ export const categoriasLabel: Record<string, string> = {
   limpeza: "Limpeza Profissional",
   acessorios: "Acessórios, Baterias e Carregadores",
   outdoor: "Linha Outdoor",
+  abrasivos: "Abrasivos",
   calcados: "Calçados de Segurança",
 };

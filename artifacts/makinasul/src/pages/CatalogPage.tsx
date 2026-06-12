@@ -64,7 +64,7 @@ export default function CatalogPage() {
                   placeholder="Buscar modelo ou marca..." 
                   className="pl-9"
                   value={search}
-                  onChange={(e) => setSearch(e.e.target.value)}
+                  onChange={(e) => setSearch(e.target.value)}
                 />
               </div>
 
