@@ -63,7 +63,6 @@ export default function HomePage() {
   return (
     <div className="min-h-screen flex flex-col pt-16">
       <Header />
-
       <main className="flex-grow">
         {/* HERO SECTION */}
         <section className="relative h-[600px] lg:h-[700px] overflow-hidden bg-gray-900">
@@ -236,7 +235,7 @@ export default function HomePage() {
                 {/* Makita — primary brand */}
                 <div className="col-span-2 md:col-span-1 group cursor-pointer rounded-xl overflow-hidden shadow-sm border border-border hover:shadow-md transition-all hover:-translate-y-0.5">
                   <div className="flex flex-col items-center justify-center py-8 px-6 h-full" style={{ background: "linear-gradient(135deg, #e4003a 0%, #b0002e 100%)" }}>
-                    <span className="text-white font-black text-3xl tracking-[0.2em] uppercase">MAKITA</span>
+                    <span className="text-white font-black text-3xl tracking-[0.2em] uppercase">makita</span>
                     <span className="text-white/70 text-xs mt-1 font-medium">Distribuidor Autorizado</span>
                   </div>
                 </div>
@@ -472,7 +471,6 @@ export default function HomePage() {
         </section>
 
       </main>
-
       <Footer />
     </div>
   );
