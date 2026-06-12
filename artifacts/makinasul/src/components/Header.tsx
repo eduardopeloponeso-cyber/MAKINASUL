@@ -40,7 +40,7 @@ export function Header() {
             <img 
               src="https://static.wixstatic.com/media/6100f1_50ec06022d2b46aca8e2b77b2c0d3850~mv2.jpg/v1/crop/x_0,y_167,w_960,h_381/fill/w_194,h_97,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/Slide1_JPG.jpg" 
               alt="Makinasul" 
-              className="h-10 sm:h-12 w-auto object-contain"
+              className="h-10 sm:h-12 w-auto object-contain ml-[1px] mr-[1px]"
             />
           </Link>
 
@@ -75,7 +75,6 @@ export function Header() {
           </button>
         </div>
       </div>
-
       {/* Mobile Nav */}
       {mobileMenuOpen && (
         <div className="md:hidden absolute top-full left-0 right-0 bg-white border-t border-border shadow-lg py-4 px-4 flex flex-col space-y-4">
