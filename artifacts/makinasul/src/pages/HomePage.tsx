@@ -190,7 +190,7 @@ export default function HomePage() {
             <div className="flex flex-col lg:flex-row gap-16 items-center">
               <div className="lg:w-1/2">
                 <img 
-                  src="https://images.unsplash.com/photo-1581244277943-fe4a9c777189?auto=format&fit=crop&q=80&w=1200" 
+                  src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTplNGuGJlQslImWSExRmG4QwJfKBk5txw15Q&s" 
                   alt="Equipe técnica trabalhando" 
                   className="rounded-lg shadow-lg object-cover w-full h-[500px]"
                 />
