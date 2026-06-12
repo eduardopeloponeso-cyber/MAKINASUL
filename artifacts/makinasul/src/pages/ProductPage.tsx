@@ -3,7 +3,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft, MessageCircle, CheckCircle2, ChevronRight } from "lucide-react";
-import { produtos, categoriasLabel } from "@/data/produtos";
+import { produtos, categorias } from "@/data/produtos";
 import NotFound from "@/pages/not-found";
 
 export default function ProductPage() {
@@ -14,6 +14,9 @@ export default function ProductPage() {
   const produto = produtos.find(p => p.id === params.id);
   
   if (!produto) return <NotFound />;
+
+  const categoria = categorias.find(c => c.id === produto.categoria);
+  const categoriaLabel = categoria ? categoria.label : produto.categoria;
 
   return (
     <div className="min-h-screen flex flex-col pt-24 bg-background">
@@ -26,8 +29,8 @@ export default function ProductPage() {
             Catálogo
           </Link>
           <ChevronRight className="w-4 h-4 mx-2" />
-          <Link href={`/catalogo?categoria=${produto.categoria}`} className="hover:text-primary transition-colors">
-            {categoriasLabel[produto.categoria]}
+          <Link href={`/catalogo?cat=${produto.categoria}`} className="hover:text-primary transition-colors">
+            {categoriaLabel}
           </Link>
           <ChevronRight className="w-4 h-4 mx-2" />
           <span className="text-foreground font-medium">{produto.nome}</span>
