@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { Link, useLocation } from "wouter";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import logoMakinasul from "@assets/WhatsApp Image 2026-06-16 at 12.52.15.jpeg";
 
 export function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -38,7 +39,7 @@ export function Header() {
           {/* Logo */}
           <Link href="/" className="flex items-center">
             <img 
-              src="https://static.wixstatic.com/media/6100f1_50ec06022d2b46aca8e2b77b2c0d3850~mv2.jpg/v1/crop/x_0,y_167,w_960,h_381/fill/w_194,h_97,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/Slide1_JPG.jpg" 
+              src={logoMakinasul}
               alt="Makinasul" 
               className="h-10 sm:h-12 w-auto object-contain ml-[1px] mr-[1px]"
             />

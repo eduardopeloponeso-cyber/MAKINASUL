@@ -334,9 +334,9 @@ export default function HomePage() {
             <div className="flex flex-col lg:flex-row gap-16 items-center">
               <div className="lg:w-1/2">
                 <img
-                  src="https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&q=80&w=1000"
+                  src="https://ferramentaslondrina.com.br/wp-content/uploads/2022/10/makita-pro.png"
                   alt="Oficina técnica especializada Makinasul"
-                  className="rounded-lg shadow-lg object-cover w-full h-[500px]"
+                  className="rounded-lg shadow-lg object-cover w-full h-[500px] rounded-tl-[8px] rounded-tr-[8px] rounded-br-[8px] rounded-bl-[8px]"
                 />
               </div>
               <div className="lg:w-1/2">
