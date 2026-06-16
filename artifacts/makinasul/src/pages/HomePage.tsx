@@ -2,58 +2,120 @@ import { useState, useEffect } from "react";
 import { Link } from "wouter";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import { ProductImage } from "@/components/ProductImage";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
-import { 
-  Wrench, 
-  Settings, 
-  Box, 
-  Clock, 
-  CheckCircle2, 
-  ChevronLeft, 
+import {
+  Wrench,
+  Settings,
+  Box,
+  Clock,
+  CheckCircle2,
+  ChevronLeft,
   ChevronRight,
   ShieldCheck,
-  Zap,
   MapPin,
   Truck,
   Users,
-  Mail,
-  Phone
+  Phone,
+  ArrowRight,
+  MessageCircle,
 } from "lucide-react";
+import { produtos } from "@/data/produtos";
 
 const HERO_SLIDES = [
   {
-    image: "https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&q=80&w=2000",
-    title: "Distribuidor, Revendedor e Assistência Técnica Autorizada Makita",
-    subtitle: "Soluções profissionais completas em Porto Alegre e Região Metropolitana."
+    bgFrom: "#1a0509",
+    bgTo: "#3d0012",
+    accentColor: "#e4003a",
+    brand: "Makita",
+    productImg: "https://fi.makitamedia.com/images/3_Makita/301_machines/3011_a_GS1/30120_JPG_zoom/DHP487_C2L0.jpg",
+    title: "Distribuidor e Assistência Técnica Autorizada Makita",
+    subtitle: "Ferramentas profissionais de alto desempenho em Porto Alegre e Região Metropolitana.",
   },
   {
-    image: "https://images.unsplash.com/photo-1581141849291-1125c7b692b5?auto=format&fit=crop&q=80&w=2000",
-    title: "Ferramentas de Alto Desempenho",
-    subtitle: "Para indústrias, construtoras e profissionais exigentes."
+    bgFrom: "#00111f",
+    bgTo: "#00274a",
+    accentColor: "#005691",
+    brand: "Bosch Professional",
+    productImg: "https://media.bosch-pt.com/image/upload/f_auto,q_auto/v1/product-master/full/06019H5370_001.jpg",
+    title: "Ferramentas Bosch Professional",
+    subtitle: "Máxima potência e precisão para os profissionais mais exigentes.",
   },
   {
-    image: "https://images.unsplash.com/photo-1530124566582-a618bc2615dc?auto=format&fit=crop&q=80&w=2000",
+    bgFrom: "#0d1117",
+    bgTo: "#1a2333",
+    accentColor: "#e4003a",
+    brand: "Assistência Técnica",
+    productImg: "https://fi.makitamedia.com/images/3_Makita/301_machines/3011_a_GS1/30120_JPG_zoom/DHR242_C2L0.jpg",
     title: "Assistência Técnica Especializada",
-    subtitle: "Diagnóstico preciso, peças originais e garantia de serviço."
+    subtitle: "Diagnóstico preciso, peças originais e garantia de serviço. Técnicos certificados pelos fabricantes.",
   },
   {
-    image: "https://images.unsplash.com/photo-1542055909-0d1dc9a37c04?auto=format&fit=crop&q=80&w=2000",
+    bgFrom: "#111827",
+    bgTo: "#1f2d3d",
+    accentColor: "#005691",
+    brand: "Locação",
+    productImg: "https://fi.makitamedia.com/images/3_Makita/301_machines/3011_a_GS1/30120_JPG_zoom/DGA519_C2L0.jpg",
     title: "Locação de Equipamentos",
-    subtitle: "O equipamento certo para sua demanda específica."
-  }
+    subtitle: "O equipamento certo para sua demanda específica, quando e onde precisar.",
+  },
+];
+
+const FEATURED_CODES = [
+  "DHP487",
+  "DGA519",
+  "DHR242",
+  "GSB 18V-55",
+  "GWS 18V-10",
+  "GBH 18V-26",
+];
+
+const LOCACAO_ITEMS = [
+  {
+    title: "Marteletes",
+    codigo: "DHR242",
+    marca: "Makita",
+    categoria: "bateria",
+    img: "https://fi.makitamedia.com/images/3_Makita/301_machines/3011_a_GS1/30120_JPG_zoom/DHR242_C2L0.jpg",
+  },
+  {
+    title: "Furadeiras",
+    codigo: "DHP487",
+    marca: "Makita",
+    categoria: "bateria",
+    img: "https://fi.makitamedia.com/images/3_Makita/301_machines/3011_a_GS1/30120_JPG_zoom/DHP487_C2L0.jpg",
+  },
+  {
+    title: "Esmerilhadeiras",
+    codigo: "GWS 18V-10",
+    marca: "Bosch",
+    categoria: "bateria",
+    img: "https://media.bosch-pt.com/image/upload/f_auto,q_auto/v1/product-master/full/06019J4000_001.jpg",
+  },
+  {
+    title: "Serras",
+    codigo: "DHS680",
+    marca: "Makita",
+    categoria: "bateria",
+    img: "https://fi.makitamedia.com/images/3_Makita/301_machines/3011_a_GS1/30120_JPG_zoom/DHS680_C2L0.jpg",
+  },
 ];
 
 export default function HomePage() {
   const [currentSlide, setCurrentSlide] = useState(0);
 
+  const featuredProducts = FEATURED_CODES
+    .map((code) => produtos.find((p) => p.codigo === code))
+    .filter(Boolean) as typeof produtos;
+
   useEffect(() => {
     const timer = setInterval(() => {
       setCurrentSlide((prev) => (prev + 1) % HERO_SLIDES.length);
-    }, 4000);
+    }, 5000);
     return () => clearInterval(timer);
   }, []);
 
@@ -64,69 +126,108 @@ export default function HomePage() {
     <div className="min-h-screen flex flex-col pt-16">
       <Header />
       <main className="flex-grow">
-        {/* HERO SECTION */}
-        <section className="relative h-[600px] lg:h-[700px] overflow-hidden bg-gray-900">
+
+        {/* ── HERO SECTION ── */}
+        <section className="relative h-[600px] lg:h-[700px] overflow-hidden">
           {HERO_SLIDES.map((slide, index) => (
-            <div 
+            <div
               key={index}
-              className={`absolute inset-0 transition-opacity duration-1000 ${index === currentSlide ? 'opacity-100' : 'opacity-0'}`}
+              className={`absolute inset-0 transition-opacity duration-1000 ${index === currentSlide ? "opacity-100" : "opacity-0"}`}
+              style={{ background: `linear-gradient(135deg, ${slide.bgFrom} 0%, ${slide.bgTo} 100%)` }}
             >
-              <div className="absolute inset-0 bg-black/60 z-10" />
-              <img 
-                src={slide.image} 
-                alt="Hero background" 
-                className="w-full h-full object-cover"
+              {/* accent glow */}
+              <div
+                className="absolute right-0 top-0 bottom-0 w-1/2 opacity-10"
+                style={{ background: `radial-gradient(ellipse at right, ${slide.accentColor}, transparent 70%)` }}
               />
-              <div className="absolute inset-0 z-20 flex flex-col justify-center items-center text-center px-4">
-                <div className="max-w-4xl mx-auto">
-                  <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight tracking-tight">
-                    {slide.title}
-                  </h1>
-                  <p className="text-lg md:text-xl text-gray-200 mb-10 max-w-2xl mx-auto">
-                    {slide.subtitle}
-                  </p>
-                  <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                    <a href="https://wa.me/5551991353737" target="_blank" rel="noopener noreferrer">
-                      <Button size="lg" className="bg-destructive hover:bg-destructive/90 text-white w-full sm:w-auto h-14 px-8 text-lg font-semibold">
-                        Solicitar Orçamento
-                      </Button>
-                    </a>
-                    <Link href="/catalogo">
-                      <Button size="lg" variant="outline" className="bg-white/10 text-white hover:bg-white hover:text-black border-white/20 w-full sm:w-auto h-14 px-8 text-lg font-semibold">
-                        Ver Catálogo
-                      </Button>
-                    </Link>
+
+              <div className="absolute inset-0 flex items-center">
+                <div className="container mx-auto px-6 lg:px-12">
+                  <div className="flex flex-col lg:flex-row items-center gap-8">
+
+                    {/* Left: text */}
+                    <div className="lg:w-1/2 text-center lg:text-left z-10">
+                      <span
+                        className="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-widest mb-5"
+                        style={{ background: slide.accentColor, color: "#fff" }}
+                      >
+                        {slide.brand}
+                      </span>
+                      <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-5 leading-tight">
+                        {slide.title}
+                      </h1>
+                      <p className="text-base md:text-lg text-gray-300 mb-8 max-w-xl mx-auto lg:mx-0">
+                        {slide.subtitle}
+                      </p>
+                      <div className="flex flex-col sm:flex-row gap-3 justify-center lg:justify-start">
+                        <a href="https://wa.me/5551991353737" target="_blank" rel="noopener noreferrer">
+                          <Button
+                            size="lg"
+                            className="h-13 px-7 text-base font-semibold"
+                            style={{ background: slide.accentColor, border: "none" }}
+                          >
+                            Solicitar Orçamento
+                          </Button>
+                        </a>
+                        <Link href="/catalogo">
+                          <Button
+                            size="lg"
+                            variant="outline"
+                            className="bg-white/10 text-white hover:bg-white hover:text-black border-white/30 h-13 px-7 text-base font-semibold"
+                          >
+                            Ver Catálogo
+                          </Button>
+                        </Link>
+                      </div>
+                    </div>
+
+                    {/* Right: product image */}
+                    <div className="lg:w-1/2 flex justify-center lg:justify-end z-10">
+                      <div className="relative">
+                        <div
+                          className="absolute inset-0 rounded-full blur-3xl opacity-20 scale-110"
+                          style={{ background: slide.accentColor }}
+                        />
+                        <img
+                          src={slide.productImg}
+                          alt={slide.title}
+                          className="relative h-52 md:h-72 lg:h-[380px] w-auto object-contain drop-shadow-2xl"
+                          style={{ filter: "drop-shadow(0 20px 40px rgba(0,0,0,0.5))" }}
+                        />
+                      </div>
+                    </div>
+
                   </div>
                 </div>
               </div>
             </div>
           ))}
-          
-          <button 
+
+          <button
             onClick={prevSlide}
-            className="absolute left-4 top-1/2 -translate-y-1/2 z-30 p-2 bg-black/20 hover:bg-black/40 text-white rounded-full transition-colors"
+            className="absolute left-4 top-1/2 -translate-y-1/2 z-30 p-2 bg-black/30 hover:bg-black/50 text-white rounded-full transition-colors"
           >
-            <ChevronLeft size={32} />
+            <ChevronLeft size={28} />
           </button>
-          <button 
+          <button
             onClick={nextSlide}
-            className="absolute right-4 top-1/2 -translate-y-1/2 z-30 p-2 bg-black/20 hover:bg-black/40 text-white rounded-full transition-colors"
+            className="absolute right-4 top-1/2 -translate-y-1/2 z-30 p-2 bg-black/30 hover:bg-black/50 text-white rounded-full transition-colors"
           >
-            <ChevronRight size={32} />
+            <ChevronRight size={28} />
           </button>
 
-          <div className="absolute bottom-8 left-0 right-0 z-30 flex justify-center gap-3">
+          <div className="absolute bottom-6 left-0 right-0 z-30 flex justify-center gap-3">
             {HERO_SLIDES.map((_, index) => (
               <button
                 key={index}
                 onClick={() => setCurrentSlide(index)}
-                className={`w-3 h-3 rounded-full transition-all ${index === currentSlide ? 'bg-primary w-8' : 'bg-white/50'}`}
+                className={`h-2 rounded-full transition-all ${index === currentSlide ? "bg-white w-8" : "bg-white/40 w-2"}`}
               />
             ))}
           </div>
         </section>
 
-        {/* NÚMEROS / STATS */}
+        {/* ── NÚMEROS / STATS ── */}
         <section className="bg-primary text-white py-12">
           <div className="container mx-auto px-4">
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8 text-center divide-x-0 lg:divide-x divide-white/20">
@@ -144,7 +245,7 @@ export default function HomePage() {
               </div>
               <div className="px-4">
                 <div className="text-4xl font-bold mb-2">RS</div>
-                <div className="text-sm font-medium text-white/80 uppercase tracking-wider">Coberura Regional</div>
+                <div className="text-sm font-medium text-white/80 uppercase tracking-wider">Cobertura Regional</div>
               </div>
               <div className="px-4 col-span-2 md:col-span-1 lg:col-span-1">
                 <div className="text-4xl font-bold mb-2">BR</div>
@@ -154,7 +255,49 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* SERVIÇOS */}
+        {/* ── PRODUTOS EM DESTAQUE ── */}
+        <section className="py-16 bg-gray-50 border-b border-border">
+          <div className="container mx-auto px-4">
+            <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-10 gap-4">
+              <div>
+                <h2 className="text-2xl lg:text-3xl font-bold text-foreground">Produtos em Destaque</h2>
+                <p className="text-muted-foreground mt-1">Ferramentas Makita e Bosch selecionadas</p>
+              </div>
+              <Link href="/catalogo">
+                <Button variant="outline" className="border-primary text-primary hover:bg-primary hover:text-white shrink-0">
+                  Ver Catálogo Completo
+                  <ArrowRight className="w-4 h-4 ml-2" />
+                </Button>
+              </Link>
+            </div>
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+              {featuredProducts.map((produto) => (
+                <Link key={produto.id} href={`/produto/${produto.id}`}>
+                  <div className="bg-white border border-border rounded-xl overflow-hidden hover:shadow-md hover:border-primary/40 transition-all group cursor-pointer">
+                    <div className="aspect-square p-3 bg-white">
+                      <ProductImage
+                        codigo={produto.codigo}
+                        marca={produto.marca}
+                        categoria={produto.categoria}
+                        nome={produto.nome}
+                        className="w-full h-full"
+                        size="card"
+                      />
+                    </div>
+                    <div className="px-3 py-2.5 border-t border-border">
+                      <div className="text-xs font-bold text-primary uppercase tracking-wide">{produto.marca}</div>
+                      <div className="text-sm font-semibold text-foreground truncate group-hover:text-primary transition-colors">
+                        {produto.codigo}
+                      </div>
+                    </div>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ── SERVIÇOS ── */}
         <section className="py-20 bg-background">
           <div className="container mx-auto px-4">
             <div className="text-center mb-16">
@@ -184,14 +327,14 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* SOBRE / EMPRESA */}
+        {/* ── SOBRE / EMPRESA ── */}
         <section id="empresa" className="py-20 bg-white border-y border-border">
           <div className="container mx-auto px-4">
             <div className="flex flex-col lg:flex-row gap-16 items-center">
               <div className="lg:w-1/2">
-                <img 
-                  src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTplNGuGJlQslImWSExRmG4QwJfKBk5txw15Q&s" 
-                  alt="Equipe técnica trabalhando" 
+                <img
+                  src="https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&q=80&w=1000"
+                  alt="Oficina técnica especializada Makinasul"
                   className="rounded-lg shadow-lg object-cover w-full h-[500px]"
                 />
               </div>
@@ -207,10 +350,10 @@ export default function HomePage() {
                     Fundada em Porto Alegre, a Makinasul nasceu com o propósito de oferecer soluções completas para profissionais, indústrias e empresas que dependem de ferramentas e equipamentos de alto desempenho.
                   </p>
                   <p>
-                    Ao longo de mais de uma década de atuação, consolidou-se como referência no segmento de ferramentas elétricas e a bateria, unindo atendimento especializado, agilidade e compromisso com a qualidade. Com uma trajetória construída sobre confiança e conhecimento técnico, a empresa expandiu sua atuação para além da assistência técnica, passando a fornecer máquinas, acessórios, abrasivos e soluções voltadas à produtividade de seus clientes.
+                    Ao longo de mais de uma década de atuação, consolidou-se como referência no segmento de ferramentas elétricas e a bateria, unindo atendimento especializado, agilidade e compromisso com a qualidade.
                   </p>
                   <p>
-                    Hoje, a Makinasul é representante autorizada de importantes marcas do mercado e conta com equipe técnica treinada, estoque de peças originais e estrutura preparada para atender Porto Alegre e toda a região metropolitana.
+                    Hoje, a Makinasul é representante autorizada Makita e Bosch Professional, com equipe técnica treinada, estoque de peças originais e estrutura preparada para atender Porto Alegre e toda a região metropolitana.
                   </p>
                 </div>
               </div>
@@ -218,97 +361,71 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* MARCAS */}
+        {/* ── MARCAS ── */}
         <section id="marcas" className="py-20 bg-background">
           <div className="container mx-auto px-4">
-            <div className="text-center mb-16">
-              <h2 className="text-3xl font-bold text-foreground mb-4">Marcas que Trabalhamos</h2>
+            <div className="text-center mb-12">
+              <h2 className="text-3xl font-bold text-foreground mb-4">Marcas</h2>
               <p className="text-muted-foreground max-w-2xl mx-auto">
                 Parcerias estratégicas com os maiores fabricantes do mundo.
               </p>
             </div>
 
-            {/* Authorized Brands */}
-            <div className="mb-10">
-              <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground text-center mb-6">Marcas Autorizadas</p>
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                {/* Makita — primary brand */}
-                <div className="col-span-2 md:col-span-1 group cursor-pointer rounded-xl overflow-hidden shadow-sm border border-border hover:shadow-md transition-all hover:-translate-y-0.5">
-                  <div className="flex flex-col items-center justify-center py-8 px-6 h-full" style={{ background: "linear-gradient(135deg, #e4003a 0%, #b0002e 100%)" }}>
-                    <span className="text-white font-black text-3xl tracking-[0.2em] uppercase">makita</span>
-                    <span className="text-white/70 text-xs mt-1 font-medium">Distribuidor Autorizado</span>
-                  </div>
+            <div className="flex flex-col lg:flex-row border border-border rounded-2xl overflow-hidden shadow-sm">
+              {/* Marcas Autorizadas */}
+              <div className="lg:w-1/2 p-8 lg:p-10 lg:border-r border-border">
+                <p className="text-xs font-bold uppercase tracking-widest text-primary text-center mb-6">
+                  Marcas Autorizadas
+                </p>
+                <div className="grid grid-cols-3 gap-3 mb-3">
+                  {["BOSCH", "SKIL", "DREMEL"].map((brand) => (
+                    <div
+                      key={brand}
+                      className="border border-border rounded-lg py-5 flex items-center justify-center bg-white hover:border-primary/40 transition-colors cursor-default"
+                    >
+                      <span className="font-bold text-sm tracking-widest text-foreground">{brand}</span>
+                    </div>
+                  ))}
                 </div>
-                {/* Bosch */}
-                <div className="group cursor-pointer rounded-xl overflow-hidden shadow-sm border border-border hover:shadow-md transition-all hover:-translate-y-0.5">
-                  <div className="flex flex-col items-center justify-center py-8 px-6 h-full" style={{ background: "linear-gradient(135deg, #005691 0%, #003d6b 100%)" }}>
-                    <span className="text-white font-black text-2xl italic">Bosch</span>
-                    <span className="text-white/70 text-xs mt-1 font-medium">Professional</span>
-                  </div>
-                </div>
-                {/* Skil */}
-                <div className="group cursor-pointer rounded-xl overflow-hidden shadow-sm border border-border hover:shadow-md transition-all hover:-translate-y-0.5">
-                  <div className="flex flex-col items-center justify-center py-8 px-6 h-full" style={{ background: "linear-gradient(135deg, #ee2520 0%, #b51b18 100%)" }}>
-                    <span className="text-white font-black text-2xl tracking-widest">SKIL</span>
-                    <span className="text-white/70 text-xs mt-1 font-medium">Tools</span>
-                  </div>
-                </div>
-                {/* Dremel */}
-                <div className="group cursor-pointer rounded-xl overflow-hidden shadow-sm border border-border hover:shadow-md transition-all hover:-translate-y-0.5">
-                  <div className="flex flex-col items-center justify-center py-8 px-6 h-full bg-[#1a1a1a]">
-                    <span className="font-black text-2xl tracking-wide" style={{ color: "#00a651" }}>Dremel</span>
-                    <span className="text-white/50 text-xs mt-1 font-medium">Rotary Tools</span>
-                  </div>
+                <div className="border border-border rounded-lg py-12 flex items-center justify-center bg-white hover:border-primary/40 transition-colors cursor-default">
+                  <span className="font-black text-4xl tracking-[0.15em] text-foreground">MAKITA</span>
                 </div>
               </div>
-            </div>
 
-            {/* Partner Brands */}
-            <div>
-              <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground text-center mb-6">Marcas Parceiras</p>
-              <div className="grid grid-cols-3 md:grid-cols-6 gap-3">
-                {/* DeWalt */}
-                <div className="group cursor-pointer rounded-xl overflow-hidden shadow-sm border border-border hover:shadow-md transition-all hover:-translate-y-0.5">
-                  <div className="flex flex-col items-center justify-center py-5 px-3 h-full" style={{ background: "linear-gradient(135deg, #febd00 0%, #d9a100 100%)" }}>
-                    <span className="font-black text-sm tracking-widest text-[#1a1a1a] uppercase">DeWalt</span>
-                  </div>
+              {/* Marcas Parceiras */}
+              <div className="lg:w-1/2 p-8 lg:p-10">
+                <p className="text-xs font-bold uppercase tracking-widest text-primary text-center mb-6">
+                  Marcas Parceiras
+                </p>
+                <div className="grid grid-cols-3 gap-3 mb-3">
+                  {["DEWALT", "STANLEY", "BLACK+DECKER"].map((brand) => (
+                    <div
+                      key={brand}
+                      className="border border-border rounded-lg py-5 flex items-center justify-center bg-white hover:border-primary/40 transition-colors cursor-default"
+                    >
+                      <span className="font-bold text-xs tracking-wide text-foreground text-center leading-tight">{brand}</span>
+                    </div>
+                  ))}
                 </div>
-                {/* Stanley */}
-                <div className="group cursor-pointer rounded-xl overflow-hidden shadow-sm border border-border hover:shadow-md transition-all hover:-translate-y-0.5">
-                  <div className="flex flex-col items-center justify-center py-5 px-3 h-full" style={{ background: "linear-gradient(135deg, #f7b500 0%, #d9a100 100%)" }}>
-                    <span className="font-black text-sm tracking-widest text-[#1a1a1a] uppercase">Stanley</span>
-                  </div>
+                <div className="grid grid-cols-3 gap-3 mb-3">
+                  {["INDUSTRIAL", "BRACOL", "KADESH"].map((brand) => (
+                    <div
+                      key={brand}
+                      className="border border-border rounded-lg py-5 flex items-center justify-center bg-white hover:border-primary/40 transition-colors cursor-default"
+                    >
+                      <span className="font-bold text-xs tracking-wide text-foreground text-center leading-tight">{brand}</span>
+                    </div>
+                  ))}
                 </div>
-                {/* Black+Decker */}
-                <div className="group cursor-pointer rounded-xl overflow-hidden shadow-sm border border-border hover:shadow-md transition-all hover:-translate-y-0.5">
-                  <div className="flex flex-col items-center justify-center py-5 px-3 h-full" style={{ background: "linear-gradient(135deg, #e8640c 0%, #c0520a 100%)" }}>
-                    <span className="font-black text-[11px] tracking-wide text-white uppercase leading-tight text-center">Black+<br/>Decker</span>
-                  </div>
-                </div>
-                {/* Tyrolit */}
-                <div className="group cursor-pointer rounded-xl overflow-hidden shadow-sm border border-border hover:shadow-md transition-all hover:-translate-y-0.5">
-                  <div className="flex flex-col items-center justify-center py-5 px-3 h-full" style={{ background: "linear-gradient(135deg, #cc0000 0%, #990000 100%)" }}>
-                    <span className="font-black text-sm tracking-wider text-white uppercase">Tyrolit</span>
-                  </div>
-                </div>
-                {/* Bracol */}
-                <div className="group cursor-pointer rounded-xl overflow-hidden shadow-sm border border-border hover:shadow-md transition-all hover:-translate-y-0.5">
-                  <div className="flex flex-col items-center justify-center py-5 px-3 h-full" style={{ background: "linear-gradient(135deg, #004b87 0%, #003666 100%)" }}>
-                    <span className="font-black text-sm tracking-wider text-white uppercase">Bracol</span>
-                  </div>
-                </div>
-                {/* Industrial / Kadesh */}
-                <div className="group cursor-pointer rounded-xl overflow-hidden shadow-sm border border-border hover:shadow-md transition-all hover:-translate-y-0.5">
-                  <div className="flex flex-col items-center justify-center py-5 px-3 h-full bg-gray-800">
-                    <span className="font-black text-[11px] tracking-wide text-white uppercase leading-tight text-center">Industrial<br/>Kadesh</span>
-                  </div>
+                <div className="border border-border rounded-lg py-12 flex items-center justify-center bg-white hover:border-primary/40 transition-colors cursor-default">
+                  <span className="font-black text-4xl tracking-[0.15em] text-foreground">TYROLIT</span>
                 </div>
               </div>
             </div>
           </div>
         </section>
 
-        {/* ASSISTÊNCIA TÉCNICA & POR QUE MAKINASUL */}
+        {/* ── ASSISTÊNCIA TÉCNICA & POR QUE MAKINASUL ── */}
         <section id="assistencia" className="py-20 bg-gray-900 text-white">
           <div className="container mx-auto px-4">
             <div className="flex flex-col lg:flex-row gap-16">
@@ -319,8 +436,12 @@ export default function HomePage() {
                 </p>
                 <div className="grid gap-6">
                   {[
-                    "Diagnóstico Especializado", "Peças Originais", "Garantia dos Serviços",
-                    "Equipe Técnica Treinada", "Atendimento Empresarial", "Orçamento Transparente"
+                    "Diagnóstico Especializado",
+                    "Peças Originais",
+                    "Garantia dos Serviços",
+                    "Equipe Técnica Treinada",
+                    "Atendimento Empresarial",
+                    "Orçamento Transparente",
                   ].map((item, i) => (
                     <div key={i} className="flex items-center gap-3">
                       <CheckCircle2 className="text-primary w-6 h-6 shrink-0" />
@@ -329,10 +450,10 @@ export default function HomePage() {
                   ))}
                 </div>
               </div>
-              
+
               <div className="lg:w-2/3 grid grid-cols-1 sm:grid-cols-2 gap-6">
                 {[
-                  { title: "Equipe Certificada", icon: <Users className="w-8 h-8 text-white" />, desc: "Técnicos treinados diretamente pelos fabricantes." },
+                  { title: "Equipe Certificada", icon: <Users className="w-8 h-8 text-white" />, desc: "Técnicos treinados diretamente pelos fabricantes Makita e Bosch." },
                   { title: "Peças Originais", icon: <Settings className="w-8 h-8 text-white" />, desc: "Garantia de durabilidade e segurança no reparo." },
                   { title: "Garantia de Serviço", icon: <ShieldCheck className="w-8 h-8 text-white" />, desc: "Tranquilidade total após a manutenção." },
                   { title: "Estoque Próprio", icon: <Box className="w-8 h-8 text-white" />, desc: "Agilidade no atendimento e reposição." },
@@ -352,7 +473,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* LOCAÇÃO */}
+        {/* ── LOCAÇÃO ── */}
         <section id="locacao" className="py-20 bg-white">
           <div className="container mx-auto px-4">
             <div className="text-center mb-16">
@@ -361,22 +482,34 @@ export default function HomePage() {
                 Reduza custos e tenha sempre a ferramenta ideal para cada etapa da sua obra ou manutenção.
               </p>
             </div>
-            
+
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-              {[
-                { title: "Marteletes", img: "https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&q=80&w=600" },
-                { title: "Furadeiras", img: "https://images.unsplash.com/photo-1572981779307-38b8cabb2407?auto=format&fit=crop&q=80&w=600" },
-                { title: "Esmerilhadeiras", img: "https://images.unsplash.com/photo-1542055909-0d1dc9a37c04?auto=format&fit=crop&q=80&w=600" },
-                { title: "Equipamentos Profissionais", img: "https://images.unsplash.com/photo-1581141849291-1125c7b692b5?auto=format&fit=crop&q=80&w=600" }
-              ].map((item, i) => (
-                <div key={i} className="group relative overflow-hidden rounded-xl h-64 cursor-pointer">
-                  <img src={item.img} alt={item.title} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex items-end p-6">
-                    <h3 className="text-white font-bold text-xl">{item.title}</h3>
+              {LOCACAO_ITEMS.map((item, i) => (
+                <div key={i} className="group bg-white border border-border rounded-xl overflow-hidden hover:shadow-lg transition-all hover:border-primary/40 cursor-pointer">
+                  <div className="aspect-square bg-gray-50 p-6 flex items-center justify-center overflow-hidden">
+                    <img
+                      src={item.img}
+                      alt={item.title}
+                      className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-105"
+                      onError={(e) => {
+                        const target = e.target as HTMLImageElement;
+                        target.style.display = "none";
+                      }}
+                    />
+                  </div>
+                  <div className="p-4 border-t border-border bg-gray-900 flex items-center justify-between">
+                    <h3 className="text-white font-bold text-base">{item.title}</h3>
+                    <span
+                      className="text-xs font-bold px-2 py-0.5 rounded"
+                      style={{ background: item.marca === "Makita" ? "#e4003a" : "#005691", color: "#fff" }}
+                    >
+                      {item.marca}
+                    </span>
                   </div>
                 </div>
               ))}
             </div>
+
             <div className="text-center mt-10">
               <a href="https://wa.me/5551991353737" target="_blank" rel="noopener noreferrer">
                 <Button variant="outline" size="lg" className="border-primary text-primary hover:bg-primary hover:text-white">
@@ -387,7 +520,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* CTA BANNER */}
+        {/* ── CTA BANNER ── */}
         <section className="bg-destructive py-16">
           <div className="container mx-auto px-4 text-center">
             <h2 className="text-3xl md:text-4xl font-bold text-white mb-8">
@@ -401,7 +534,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* CONTATO FORM */}
+        {/* ── CONTATO FORM ── */}
         <section id="contato" className="py-20 bg-background">
           <div className="container mx-auto px-4">
             <div className="flex flex-col lg:flex-row gap-16 max-w-5xl mx-auto">
@@ -410,7 +543,7 @@ export default function HomePage() {
                 <p className="text-muted-foreground mb-8">
                   Nossa equipe de especialistas está pronta para ajudar você a encontrar a melhor solução para o seu negócio.
                 </p>
-                
+
                 <div className="space-y-6">
                   <div className="flex items-start">
                     <Phone className="w-6 h-6 text-primary mr-4 mt-1" />
@@ -421,50 +554,67 @@ export default function HomePage() {
                     </div>
                   </div>
                   <div className="flex items-start">
-                    <Mail className="w-6 h-6 text-primary mr-4 mt-1" />
+                    <MessageCircle className="w-6 h-6 text-primary mr-4 mt-1" />
                     <div>
-                      <h4 className="font-semibold text-foreground">E-mail</h4>
-                      <p className="text-muted-foreground">contato@makinasul.com.br</p>
+                      <h4 className="font-semibold text-foreground">WhatsApp</h4>
+                      <a
+                        href="https://wa.me/5551991353737"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-primary hover:underline"
+                      >
+                        (51) 99135-3737
+                      </a>
                     </div>
                   </div>
                   <div className="flex items-start">
                     <MapPin className="w-6 h-6 text-primary mr-4 mt-1" />
                     <div>
-                      <h4 className="font-semibold text-foreground">Endereço</h4>
-                      <p className="text-muted-foreground">Av. Sertório, 5601 - Jardim Lindóia<br />Porto Alegre - RS, 91060-591</p>
+                      <h4 className="font-semibold text-foreground">Localização</h4>
+                      <p className="text-muted-foreground">Porto Alegre, RS</p>
+                      <p className="text-muted-foreground">Região Metropolitana</p>
                     </div>
                   </div>
                 </div>
               </div>
-              
+
               <div className="lg:w-1/2">
-                <Card className="border-border shadow-md">
-                  <CardContent className="p-8">
-                    <form className="space-y-4" onSubmit={(e) => e.preventDefault()}>
-                      <div className="space-y-2">
-                        <Label htmlFor="nome">Nome / Empresa</Label>
-                        <Input id="nome" placeholder="Seu nome" />
-                      </div>
-                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <div className="space-y-2">
-                          <Label htmlFor="email">E-mail</Label>
-                          <Input id="email" type="email" placeholder="seu@email.com" />
-                        </div>
-                        <div className="space-y-2">
-                          <Label htmlFor="telefone">Telefone / WhatsApp</Label>
-                          <Input id="telefone" placeholder="(51) 00000-0000" />
-                        </div>
-                      </div>
-                      <div className="space-y-2">
-                        <Label htmlFor="mensagem">Mensagem</Label>
-                        <Textarea id="mensagem" placeholder="Como podemos ajudar?" className="min-h-[120px]" />
-                      </div>
-                      <Button className="w-full bg-primary hover:bg-primary/90 text-white font-semibold">
-                        Enviar Mensagem
-                      </Button>
-                    </form>
-                  </CardContent>
-                </Card>
+                <div className="bg-white p-8 rounded-2xl border border-border shadow-sm">
+                  <h3 className="text-xl font-bold text-foreground mb-6">Envie sua mensagem</h3>
+                  <form
+                    className="space-y-5"
+                    onSubmit={(e) => {
+                      e.preventDefault();
+                      const fd = new FormData(e.target as HTMLFormElement);
+                      const msg = encodeURIComponent(
+                        `Nome: ${fd.get("nome")}\nEmail: ${fd.get("email")}\nMensagem: ${fd.get("mensagem")}`
+                      );
+                      window.open(`https://wa.me/5551991353737?text=${msg}`, "_blank");
+                    }}
+                  >
+                    <div>
+                      <Label htmlFor="nome" className="text-sm font-medium">Nome</Label>
+                      <Input id="nome" name="nome" placeholder="Seu nome completo" className="mt-1.5" required />
+                    </div>
+                    <div>
+                      <Label htmlFor="email" className="text-sm font-medium">Email</Label>
+                      <Input id="email" name="email" type="email" placeholder="seu@email.com" className="mt-1.5" />
+                    </div>
+                    <div>
+                      <Label htmlFor="mensagem" className="text-sm font-medium">Mensagem</Label>
+                      <Textarea
+                        id="mensagem"
+                        name="mensagem"
+                        placeholder="Descreva o que você precisa..."
+                        className="mt-1.5 min-h-[120px]"
+                        required
+                      />
+                    </div>
+                    <Button type="submit" className="w-full bg-primary hover:bg-primary/90 text-white h-12 font-semibold">
+                      Enviar pelo WhatsApp
+                    </Button>
+                  </form>
+                </div>
               </div>
             </div>
           </div>

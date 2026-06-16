@@ -1,8 +1,9 @@
 import { useState } from "react";
 import {
   Drill, Hammer, Scissors, Leaf, Droplets, Package,
-  Wrench, Wind, Zap, Settings, CircleDot, Layers
+  Wrench, Zap, Settings, CircleDot, Layers
 } from "lucide-react";
+import { imagensProdutos } from "@/data/produtos";
 
 interface ProductImageProps {
   codigo: string;
@@ -14,33 +15,38 @@ interface ProductImageProps {
 }
 
 const BRAND_CONFIG: Record<string, { bg: string; text: string; accent: string }> = {
-  Makita:       { bg: "#e4003a", text: "#ffffff", accent: "#b0002e" },
-  Bosch:        { bg: "#005691", text: "#ffffff", accent: "#003d6b" },
-  Skil:         { bg: "#ee2520", text: "#ffffff", accent: "#b51b18" },
-  Dremel:       { bg: "#1a1a1a", text: "#ffffff", accent: "#00a651" },
-  DeWalt:       { bg: "#febd00", text: "#1a1a1a", accent: "#d9a100" },
-  Stanley:      { bg: "#f7b500", text: "#1a1a1a", accent: "#d9a100" },
-  "Black+Decker":{ bg: "#e8640c", text: "#ffffff", accent: "#c0520a" },
-  Tyrolit:      { bg: "#cc0000", text: "#ffffff", accent: "#990000" },
-  Bracol:       { bg: "#004b87", text: "#ffffff", accent: "#003666" },
+  Makita:          { bg: "#e4003a", text: "#ffffff", accent: "#b0002e" },
+  Bosch:           { bg: "#005691", text: "#ffffff", accent: "#003d6b" },
+  Skil:            { bg: "#ee2520", text: "#ffffff", accent: "#b51b18" },
+  Dremel:          { bg: "#1a1a1a", text: "#ffffff", accent: "#00a651" },
+  DeWalt:          { bg: "#febd00", text: "#1a1a1a", accent: "#d9a100" },
+  Stanley:         { bg: "#f7b500", text: "#1a1a1a", accent: "#d9a100" },
+  "Black+Decker":  { bg: "#e8640c", text: "#ffffff", accent: "#c0520a" },
+  Tyrolit:         { bg: "#cc0000", text: "#ffffff", accent: "#990000" },
+  Bracol:          { bg: "#004b87", text: "#ffffff", accent: "#003666" },
 };
 
 const CATEGORY_ICONS: Record<string, React.ReactNode> = {
-  bateria:     <Drill className="w-full h-full" />,
-  eletricas:   <Drill className="w-full h-full" />,
-  marteletes:  <Hammer className="w-full h-full" />,
-  corte:       <Scissors className="w-full h-full" />,
-  marcenaria:  <Wrench className="w-full h-full" />,
-  acabamento:  <Settings className="w-full h-full" />,
-  jardim:      <Leaf className="w-full h-full" />,
-  limpeza:     <Droplets className="w-full h-full" />,
-  acessorios:  <Package className="w-full h-full" />,
-  abrasivos:   <CircleDot className="w-full h-full" />,
+  bateria:    <Drill className="w-full h-full" />,
+  eletricas:  <Drill className="w-full h-full" />,
+  marteletes: <Hammer className="w-full h-full" />,
+  corte:      <Scissors className="w-full h-full" />,
+  marcenaria: <Wrench className="w-full h-full" />,
+  acabamento: <Settings className="w-full h-full" />,
+  jardim:     <Leaf className="w-full h-full" />,
+  limpeza:    <Droplets className="w-full h-full" />,
+  acessorios: <Package className="w-full h-full" />,
+  abrasivos:  <CircleDot className="w-full h-full" />,
 };
 
-function getMakitaUrl(codigo: string): string {
+function getMakitaUrls(codigo: string): string[] {
   const c = codigo.toLowerCase();
-  return `https://www.makita.co.uk/media/catalog/product/${c[0]}/${c[1]}/${c}.jpg`;
+  return [
+    `https://fi.makitamedia.com/images/3_Makita/301_machines/3011_a_GS1/30120_JPG_zoom/${codigo}_C2L0.jpg`,
+    `https://www.makita.co.uk/media/catalog/product/${c[0]}/${c[1]}/${c}.jpg`,
+    `https://www.makita.co.uk/media/catalog/product/${c[0]}/${c[1]}/${c}z.jpg`,
+    `https://www.makita.de/media/catalog/product/${c[0]}/${c[1]}/${c}.jpg`,
+  ];
 }
 
 function getBoschUrl(codigo: string): string {
@@ -49,13 +55,15 @@ function getBoschUrl(codigo: string): string {
 }
 
 function getProductUrls(codigo: string, marca: string): string[] {
+  if (imagensProdutos[codigo]) {
+    if (marca === "Makita") {
+      return [imagensProdutos[codigo], ...getMakitaUrls(codigo)];
+    }
+    return [imagensProdutos[codigo]];
+  }
+
   if (marca === "Makita") {
-    const c = codigo.toLowerCase();
-    return [
-      getMakitaUrl(codigo),
-      `https://www.makita.co.uk/media/catalog/product/${c[0]}/${c[1]}/${c}z.jpg`,
-      `https://www.makita.de/media/catalog/product/${c[0]}/${c[1]}/${c}.jpg`,
-    ];
+    return getMakitaUrls(codigo);
   }
   if (marca === "Bosch") {
     return [getBoschUrl(codigo)];
@@ -67,7 +75,6 @@ function BrandFallback({
   codigo,
   marca,
   categoria,
-  nome,
   size,
 }: {
   codigo: string;
@@ -147,11 +154,7 @@ export function ProductImage({ codigo, marca, categoria, nome, className = "", s
         className="w-full h-full object-contain p-4 bg-white"
         loading="lazy"
       />
-      {/* Fallback overlay while loading — shown via CSS hack using background */}
-      <div
-        className="absolute inset-0 -z-10"
-        aria-hidden
-      >
+      <div className="absolute inset-0 -z-10" aria-hidden>
         <BrandFallback
           codigo={codigo}
           marca={marca}

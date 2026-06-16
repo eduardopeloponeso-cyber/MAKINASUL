@@ -1,28 +1,3 @@
-bash
-
-cat > /home/claude/produtos.ts << 'ENDOFFILE'
-export interface Produto {
-id: string;
-codigo: string;
-nome: string;
-marca: string;
-categoria: string;
-subcategoria: string;
-descricao: string;
-especificacoes: string[];
-vantagens: string[];
-tags: string[];
-imagem: string;
-}
-// ============================================================
-// ARQUIVO GERADO — cole no seu projeto makinasul
-// Substitui o bloco imagensProdutos e adiciona vantagens
-// específicas por subcategoria.
-// Fonte de imagens:
-//   Makita  → CDN oficial fi.makitamedia.com
-//   Bosch   → CDN Cloudinary media.bosch-pt.com
-// ============================================================
-
 export interface Produto {
   id: string;
   codigo: string;
@@ -1188,5 +1163,373 @@ export interface Categoria {
   id: string;
   numero: number;
   label: string;
-  subcategorias?: Subcategoria[];
+  subcategorias: Subcategoria[];
 }
+
+// ------------------------------------------------------------------
+// CATEGORIAS
+// ------------------------------------------------------------------
+export const categorias: Categoria[] = [
+  {
+    id: "bateria",
+    numero: 1,
+    label: "Ferramentas a Bateria",
+    subcategorias: [
+      { id: "bat-furadeiras-parafusadeiras", label: "Furadeiras e Parafusadeiras" },
+      { id: "bat-chaves-impacto", label: "Chaves e Parafusadeiras de Impacto" },
+      { id: "bat-serras", label: "Serras" },
+      { id: "bat-esmerilhadeiras", label: "Esmerilhadeiras" },
+      { id: "bat-furadeiras-impacto", label: "Marteletes" },
+      { id: "bat-multiferramentas", label: "Multiferramentas" },
+      { id: "bat-aspiradores-sopradores", label: "Aspiradores e Sopradores" },
+    ],
+  },
+  {
+    id: "eletricas",
+    numero: 2,
+    label: "Ferramentas Elétricas",
+    subcategorias: [
+      { id: "el-furadeiras-parafusadeiras", label: "Furadeiras e Parafusadeiras" },
+      { id: "el-esmerilhadeiras", label: "Esmerilhadeiras" },
+      { id: "el-serras", label: "Serras Circulares e de Esquadria" },
+      { id: "el-lixadeiras", label: "Lixadeiras" },
+      { id: "el-plainas", label: "Plainas" },
+    ],
+  },
+  {
+    id: "marteletes",
+    numero: 3,
+    label: "Marteletes e Demolidores",
+    subcategorias: [
+      { id: "mart-sds-plus", label: "Marteletes SDS-Plus" },
+      { id: "mart-sds-max", label: "Marteletes SDS-Max" },
+      { id: "mart-demolidores", label: "Demolidores" },
+    ],
+  },
+  {
+    id: "corte",
+    numero: 4,
+    label: "Ferramentas de Corte",
+    subcategorias: [
+      { id: "corte-circular", label: "Serras Circulares" },
+      { id: "corte-esquadria-bancada", label: "Serras de Esquadria e Bancada" },
+      { id: "corte-sabre", label: "Serras Sabre" },
+      { id: "corte-fita", label: "Serras de Fita" },
+      { id: "corte-marmore", label: "Serras Mármore" },
+    ],
+  },
+  {
+    id: "marcenaria",
+    numero: 5,
+    label: "Marcenaria",
+    subcategorias: [
+      { id: "marc-tupias", label: "Tupias e Fresadoras" },
+      { id: "marc-imersao", label: "Serras de Imersão" },
+      { id: "marc-lixadeiras-cinta", label: "Lixadeiras de Cinta" },
+      { id: "marc-grampeadores", label: "Grampeadores e Pinadores" },
+    ],
+  },
+  {
+    id: "limpeza",
+    numero: 6,
+    label: "Limpeza e Aspiração",
+    subcategorias: [
+      { id: "limp-lavadoras", label: "Lavadoras de Alta Pressão" },
+      { id: "limp-aspiradores-industriais", label: "Aspiradores Industriais" },
+    ],
+  },
+  {
+    id: "jardim",
+    numero: 7,
+    label: "Jardim",
+    subcategorias: [
+      { id: "jard-bateria", label: "Ferramentas a Bateria" },
+      { id: "jard-eletricas", label: "Ferramentas Elétricas e a Combustão" },
+    ],
+  },
+  {
+    id: "acessorios",
+    numero: 8,
+    label: "Acessórios e Baterias",
+    subcategorias: [
+      { id: "ac-baterias-carregadores", label: "Baterias e Carregadores" },
+      { id: "ac-kits-armazenagem", label: "Kits e Armazenagem" },
+    ],
+  },
+];
+
+// ------------------------------------------------------------------
+// PRODUTOS — gerados via generateProducts
+// ------------------------------------------------------------------
+export const produtos: Produto[] = [
+  // ── Ferramentas a Bateria: Furadeiras e Parafusadeiras ──────────
+  ...generateProducts(
+    "bateria", "bat-furadeiras-parafusadeiras",
+    ["DHP482","DHP484","DHP486","DHP487","DDF453","DDF484","DHP453"],
+    ["GSB 18V-55","GSB 185-LI","GSR 18V-55","GSR 180-LI","GSB 18V-21","GSR 18V-28","GSB 18V-150 C"],
+    "Furadeira/Parafusadeira de Impacto 18V LXT Makita",
+    "Furadeira de Impacto 18V Bosch Professional",
+    ["furadeira","parafusadeira","impacto","bateria","18v","lxt"]
+  ),
+  // ── Ferramentas a Bateria: Chaves de Impacto ────────────────────
+  ...generateProducts(
+    "bateria", "bat-chaves-impacto",
+    ["DTD152","DTD154","DTW285","DTW300","DTD171","DTW700","DTW1001"],
+    ["GDX 18V-200","GDX 180-LI","GDS 18V-300","GDS 18V-400","GDS 18V-1000","GDS 18V-1050 H","GDX 18V-EC"],
+    "Chave de Impacto 18V LXT Makita",
+    "Chave de Impacto 18V Bosch Professional",
+    ["chave","impacto","parafusadeira","bateria","18v"]
+  ),
+  // ── Ferramentas a Bateria: Serras ────────────────────────────────
+  ...generateProducts(
+    "bateria", "bat-serras",
+    ["DHS680","DHS782","DHS660","DJR187","DJR189","DJR147","DLS600","DLS714","DSP600","DSP180"],
+    ["GKS 18V-57","GKS 18V-68","GKS 185-LI","GST 18V-LI","GST 185-LI","GCM 18V-305","GSA 18V-LI","GSA 18V-28","GSA 18V-LI C"],
+    "Serra 18V LXT Makita",
+    "Serra 18V Bosch Professional",
+    ["serra","circular","tico-tico","sabre","esquadria","bateria","18v"]
+  ),
+  // ── Ferramentas a Bateria: Esmerilhadeiras ───────────────────────
+  ...generateProducts(
+    "bateria", "bat-esmerilhadeiras",
+    ["DGA452","DGA454","DGA456","DGA516","DGA519","DGA700","DGA900"],
+    ["GWS 18V-10","GWS 18-125 V-LI","GWS 180-LI","GWS 18V-15 SC","GWS 185-LI","GWS 18V-125 SC","GWX 18V-10 SC"],
+    "Esmerilhadeira Angular 18V LXT Makita",
+    "Esmerilhadeira Angular 18V Bosch Professional",
+    ["esmerilhadeira","angular","disco","bateria","18v","lxt"]
+  ),
+  // ── Ferramentas a Bateria: Marteletes ────────────────────────────
+  ...generateProducts(
+    "bateria", "bat-furadeiras-impacto",
+    ["DHR171","DHR183","DHR202","DHR242","DHR243","DHR263"],
+    ["GBH 18V-20","GBH 18V-21","GBH 18V-26","GBH 36 V-LI Plus"],
+    "Martelete SDS-Plus 18V LXT Makita",
+    "Martelete SDS-Plus 18V Bosch Professional",
+    ["martelete","sds","impacto","concreto","bateria","18v"]
+  ),
+  // ── Ferramentas a Bateria: Multiferramentas ──────────────────────
+  ...generateProducts(
+    "bateria", "bat-multiferramentas",
+    ["DTM50","DTM51","DTM52","DTM53","DTM54","DBO180"],
+    ["GOP 18V-28","GOP 185-LI","GOP 18V-EC","GOP 12V-28","GOS 18V-LI","GVB 18V-70","GOP 10.8V-28"],
+    "Multiferramenta 18V LXT Makita",
+    "Multiferramenta 18V Bosch Professional",
+    ["multiferramenta","oscilante","bateria","18v","lxt"]
+  ),
+  // ── Ferramentas a Bateria: Aspiradores e Sopradores ─────────────
+  ...generateProducts(
+    "bateria", "bat-aspiradores-sopradores",
+    ["DUB185","DUB186","DUB362","DUB148","DCL180","DCL184","DCL500","DVC350","DVC861"],
+    ["GAS 18V-10 L","GAS 18V-LI","GAS 18V-1","GBL 18V-120","GBL 18V-120 D","GHG 180 LI"],
+    "Soprador/Aspirador 18V LXT Makita",
+    "Aspirador/Soprador 18V Bosch Professional",
+    ["aspirador","soprador","limpeza","bateria","18v"]
+  ),
+  // ── Ferramentas Elétricas: Furadeiras ────────────────────────────
+  ...generateProducts(
+    "eletricas", "el-furadeiras-parafusadeiras",
+    ["HP1630","HP1631","HP1641","HP1801","HP2010N","HP2051F","HP2071","HP0300","M0801B"],
+    ["GSB 10 RE","GSB 13 RE","GSB 16 RE","GSB 21-2 RE","GSR 6-25 TE","GSR 6-45 TE","GSB 550","GSB 600 RE","GSB 750 RE"],
+    "Furadeira de Impacto Elétrica Makita",
+    "Furadeira de Impacto Elétrica Bosch Professional",
+    ["furadeira","impacto","elétrica","fio","parafusadeira"]
+  ),
+  // ── Ferramentas Elétricas: Esmerilhadeiras ───────────────────────
+  ...generateProducts(
+    "eletricas", "el-esmerilhadeiras",
+    ["GA4530","GA5030","GA6030","GA7020","GA9020","9557HN","9558HN"],
+    ["GWS 700","GWS 750","GWS 850 C","GWS 7-125","GWS 9-125","GWS 13-125 CI","GWS 2000"],
+    "Esmerilhadeira Angular Elétrica Makita",
+    "Esmerilhadeira Angular Elétrica Bosch Professional",
+    ["esmerilhadeira","angular","disco","elétrica","desbaste","corte"]
+  ),
+  // ── Ferramentas Elétricas: Serras ────────────────────────────────
+  ...generateProducts(
+    "eletricas", "el-serras",
+    ["HS7600","HS7601","HS6601","HS7100","5008M","5007MG","LS1040","LS1018L","LS1016L","LS1013","LS1216L","LS0815","LS0714","MT230"],
+    ["GKS 190","GKS 65 GCE","GKS 85","GKS 600","CS 10","GCM 10 S","GCM 12 GDL","GCM 10 MX","GCM 305","GCM 8 SJL","GTS 10 J","PTS 10"],
+    "Serra Circular/Esquadria Elétrica Makita",
+    "Serra Circular/Esquadria Elétrica Bosch Professional",
+    ["serra","circular","esquadria","elétrica","corte","madeira"]
+  ),
+  // ── Ferramentas Elétricas: Lixadeiras ───────────────────────────
+  ...generateProducts(
+    "eletricas", "el-lixadeiras",
+    ["BO4556","BO4557","BO5030","BO5031","BO6030","BO6040","BO3710","9032","9033"],
+    ["GSS 140","GSS 23 AE","GEX 125-1 AE","GEX 150 AC","GEX 18V-125 Q","GOS 18V-28"],
+    "Lixadeira Elétrica Makita",
+    "Lixadeira Elétrica Bosch Professional",
+    ["lixadeira","acabamento","lixar","madeira","elétrica","orbital"]
+  ),
+  // ── Ferramentas Elétricas: Plainas ───────────────────────────────
+  ...generateProducts(
+    "eletricas", "el-plainas",
+    ["KP0800","KP0810","KP0810C","KP180","1901","1911B","1912B","2012NB","2030","1806B"],
+    ["GHO 26-82 D","GHO 40-82 C","GHO 10-82","GHO 15-82","GHO 16-82","PHO 3-82"],
+    "Plaina Elétrica Makita",
+    "Plaina Elétrica Bosch Professional",
+    ["plaina","madeira","aplainamento","elétrica","marcenaria"]
+  ),
+  // ── Marteletes: SDS-Plus ─────────────────────────────────────────
+  ...generateProducts(
+    "marteletes", "mart-sds-plus",
+    ["HR2470","HR2630","HR2641","HR2811F","HR3000C"],
+    ["GBH 2-26 DRE","GBH 2-28 DFV","GBH 3-28 DRE","GBH 4-32 DFR","GBH 5-40 DCE","GBH 2-26 F"],
+    "Martelete SDS-Plus Elétrico Makita",
+    "Martelete SDS-Plus Elétrico Bosch Professional",
+    ["martelete","sds-plus","concreto","elétrico","perfuração"]
+  ),
+  // ── Marteletes: SDS-Max ──────────────────────────────────────────
+  ...generateProducts(
+    "marteletes", "mart-sds-max",
+    ["HR4013C","HR4013","HR4511C","HR5001C","HR5211C","HM0860C","HM1214C"],
+    ["GBH 5-40 DE","GBH 7-46 DE","GBH 8-45 DV","GBH 11 DE","GBH 12-52 DV","GBH 10 DC","GBH 45 DV"],
+    "Martelete SDS-Max Elétrico Makita",
+    "Martelete SDS-Max Elétrico Bosch Professional",
+    ["martelete","sds-max","demolição","concreto","elétrico"]
+  ),
+  // ── Marteletes: Demolidores ──────────────────────────────────────
+  ...generateProducts(
+    "marteletes", "mart-demolidores",
+    ["HM0810T","HM0870C","HM1100C","HM1203C","HM1307CB","HM1400","HM1812"],
+    ["GSH 5 E","GSH 5 CE","GSH 7 VC","GSH 11 E","GSH 11 VC","GSH 16-30","GSH 27 VC"],
+    "Demolidor Elétrico Makita",
+    "Demolidor Elétrico Bosch Professional",
+    ["demolidor","demolição","rompedor","concreto","elétrico"]
+  ),
+  // ── Ferramentas de Corte: Serras Circulares ─────────────────────
+  ...generateProducts(
+    "corte", "corte-circular",
+    ["HS7600","HS7601","HS6601","HS7100","5008M","5007MG","DHS680","DHS782","DHS660"],
+    ["GKS 190","GKS 65 GCE","GKS 85","GKS 600","GKS 18V-57","GKS 18V-68","GKS 185-LI"],
+    "Serra Circular Makita",
+    "Serra Circular Bosch Professional",
+    ["serra","circular","madeira","corte","disco"]
+  ),
+  // ── Ferramentas de Corte: Serras de Esquadria/Bancada ───────────
+  ...generateProducts(
+    "corte", "corte-esquadria-bancada",
+    ["LS1040","LS1018L","LS1016L","LS1013","LS1216L","LS0815","LS0714","MT230","DLS600","DLS714"],
+    ["GCM 10 S","GCM 12 GDL","GCM 10 MX","GCM 305","GCM 8 SJL","GCM 18V-305","GTS 10 J","PTS 10"],
+    "Serra de Esquadria/Bancada Makita",
+    "Serra de Esquadria/Bancada Bosch Professional",
+    ["serra","esquadria","bancada","corte","madeira","bisel"]
+  ),
+  // ── Ferramentas de Corte: Serras Sabre ──────────────────────────
+  ...generateProducts(
+    "corte", "corte-sabre",
+    ["JR3050T","JR3060T","JR3070CT","JR140D","DJR187","DJR189","DJR147"],
+    ["GSA 1200 E","GSA 1300 PCE","GSA 1100 E","GSA 900 E","GSA 18V-LI","GSA 18V-28","GSA 18V-LI C"],
+    "Serra Sabre Makita",
+    "Serra Sabre Bosch Professional",
+    ["serra","sabre","demolição","corte","tubos","galhos"]
+  ),
+  // ── Ferramentas de Corte: Serras de Fita ────────────────────────
+  ...generateProducts(
+    "corte", "corte-fita",
+    ["LB900F","LB1200F","LB1201FL","2106","2107F"],
+    ["GCB 18V-LI","GCB 35 VE","GCB 35 VE-N","BS 170 E","BS 175 E"],
+    "Serra de Fita Makita",
+    "Serra de Fita Bosch Professional",
+    ["serra","fita","madeira","corte","curvo"]
+  ),
+  // ── Ferramentas de Corte: Serras Mármore ────────────────────────
+  ...generateProducts(
+    "corte", "corte-marmore",
+    ["4100KB","4100NH","4101RH","4114S","9557PBX1","SG180"],
+    ["GDC 14","GDC 54","GDC 150","GDC 14-16","GCD 12 JL","GCS 10 J","GMC 14"],
+    "Serra Mármore Makita",
+    "Serra Mármore Bosch Professional",
+    ["serra","mármore","cerâmica","porcelana","corte","molhado"]
+  ),
+  // ── Marcenaria: Tupias ───────────────────────────────────────────
+  ...generateProducts(
+    "marcenaria", "marc-tupias",
+    ["RP0900","RP1110C","RP1800","RP1800F","RP2301","RP2301FC","RT0700C"],
+    ["GOF 130","GOF 1250 CE","GOF 1600 CE","GKF 12V-8","GKF 600","POF 1400 ACE","POF 1200 AE"],
+    "Tupia/Fresadora Makita",
+    "Tupia/Fresadora Bosch Professional",
+    ["tupia","fresadora","router","fresas","marcenaria","bordas"]
+  ),
+  // ── Marcenaria: Serra de Imersão ─────────────────────────────────
+  ...generateProducts(
+    "marcenaria", "marc-imersao",
+    ["SP6000","SP6000J","SP6000J1","SP6000K1","DSP600","DSP180"],
+    ["GKT 55 GCE","GKT 66","GKT 18V-52 GC","GKS 18V-57 G","GKS 68 BCG","GKT 55 BCE"],
+    "Serra de Imersão Makita",
+    "Serra de Imersão Bosch Professional",
+    ["serra","imersão","trilho","painéis","mdf","marcenaria"]
+  ),
+  // ── Marcenaria: Lixadeiras de Cinta ─────────────────────────────
+  ...generateProducts(
+    "marcenaria", "marc-lixadeiras-cinta",
+    ["9911","9903","9924DB","9401","BO3710"],
+    ["GBS 75 AE","GBS 600","PBS 75 A","PBS 75 AE"],
+    "Lixadeira de Cinta Makita",
+    "Lixadeira de Cinta Bosch Professional",
+    ["lixadeira","cinta","madeira","desbaste","marcenaria"]
+  ),
+  // ── Marcenaria: Grampeadores e Pinadores ────────────────────────
+  ...generateProducts(
+    "marcenaria", "marc-grampeadores",
+    ["AF353","AF505","BST110","DST112","DST112ZJ","DST113","DST221"],
+    ["GCN90-30 DG","GCN 45-15","GSK 64","GSK 18V-LI"],
+    "Grampeador/Pinador Makita",
+    "Grampeador/Pinador Bosch Professional",
+    ["grampeador","pinador","pregos","grampos","marcenaria","acabamento"]
+  ),
+  // ── Limpeza: Lavadoras de Pressão ───────────────────────────────
+  ...generateProducts(
+    "limpeza", "limp-lavadoras",
+    ["HW110","HW111","HW112","HW140","HW151","HW160","HW1300"],
+    ["UniversalAquatak 125","EasyAquatak 100","EasyAquatak 110","AdvancedAquatak 130"],
+    "Lavadora de Alta Pressão Makita",
+    "Lavadora de Alta Pressão Bosch",
+    ["lavadora","pressão","limpeza","veículos","calçadas"]
+  ),
+  // ── Limpeza: Aspiradores Industriais ────────────────────────────
+  ...generateProducts(
+    "limpeza", "limp-aspiradores-industriais",
+    ["440","VC2510","VC2512L","VC3000L","VC3012L","VC3210LX","VC4210L","VC4510L"],
+    ["GAS 15 L","GAS 20 L SFC","GAS 25 L SFC","GAS 35 L SFC"],
+    "Aspirador Industrial Makita",
+    "Aspirador Industrial Bosch Professional",
+    ["aspirador","industrial","obra","pó","construção"]
+  ),
+  // ── Jardim: Bateria ──────────────────────────────────────────────
+  ...generateProducts(
+    "jardim", "jard-bateria",
+    ["DUR192","DUR368","DUC122","DUC256","DUC353","DUN461","DUN600","DLM380"],
+    ["AdvancedLeafBlower 18V-40","UniversalHedgePole 18V","ART 23-18 LI","ART 26-18 LI","UniversalChain 18"],
+    "Ferramenta de Jardim 18V LXT Makita",
+    "Ferramenta de Jardim 18V Bosch",
+    ["jardim","bateria","aparador","cortador","soprador"]
+  ),
+  // ── Jardim: Elétricas e Combustão ───────────────────────────────
+  ...generateProducts(
+    "jardim", "jard-eletricas",
+    ["UC4041A","UC4051A","EA4300","EA5000P","EA6100P","ELM3320X","ELM3800","ELM4621","EM2600L"],
+    ["AHS 45-26","AHS 55-26","AHS 45-16","AKE 30-19 S","AKE 35-19 S","AFS 23-37","GGS 18V-LI"],
+    "Ferramenta de Jardim Elétrica Makita",
+    "Ferramenta de Jardim Bosch",
+    ["jardim","elétrica","motosserra","cortador","podador"]
+  ),
+  // ── Acessórios: Baterias e Carregadores ─────────────────────────
+  ...generateProducts(
+    "acessorios", "ac-baterias-carregadores",
+    ["BL1815N","BL1830B","BL1840B","BL1850B","BL1860B","DC18RC","DC18RD","DC18SF","BL4020","BL4025","BL4040","BL4050F","BL4080F","DC40RA","DC40RB","BL1015","BL1021B","BL1041B","BL1415","BL1430B","BL1460B"],
+    ["GBA 18V 2.0Ah","GBA 18V 3.0Ah","GBA 18V 4.0Ah","GBA 18V 5.0Ah","GBA 18V 6.0Ah","GAL 18V-20","GAL 18V-40","GAL 18V-80","GAL 18V-160 C","ProCORE18V 4.0Ah","ProCORE18V 5.5Ah","ProCORE18V 8.0Ah","ProCORE18V 12.0Ah","GBA 12V 2.0Ah","GBA 12V 3.0Ah","GAL 12V-20","GAL 12V-40"],
+    "Bateria/Carregador Makita",
+    "Bateria/Carregador Bosch Professional",
+    ["bateria","carregador","lithium","18v","40v","lxt","xgt"]
+  ),
+  // ── Acessórios: Kits e Armazenagem ──────────────────────────────
+  ...generateProducts(
+    "acessorios", "ac-kits-armazenagem",
+    ["DK18027","832319-3","832366-0","821551-8","821701-4","191A12-7","P-71928","824980-0"],
+    ["GSB/GSR 18V-55 Set","ProKit 18V","SystemBox L","SystemBox M","SystemBox S","L-BOXX 238","L-BOXX 272","L-BOXX 374"],
+    "Kit / Caixa de Armazenagem Makita",
+    "Kit / Caixa de Armazenagem Bosch Professional",
+    ["kit","maleta","mala","armazenagem","lboxx","makpac","systainer"]
+  ),
+];
