@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import imgEsmerilhadeiraMakita from "@assets/image_1781624728096.png";
 import { Link } from "wouter";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
@@ -91,10 +92,10 @@ const LOCACAO_ITEMS = [
   },
   {
     title: "Esmerilhadeiras",
-    codigo: "GWS 18V-10",
-    marca: "Bosch",
-    categoria: "bateria",
-    img: "https://media.bosch-pt.com/image/upload/f_auto,q_auto/v1/product-master/full/06019J4000_001.jpg",
+    codigo: "GA5030",
+    marca: "Makita",
+    categoria: "eletricas",
+    img: imgEsmerilhadeiraMakita,
   },
   {
     title: "Serras",
