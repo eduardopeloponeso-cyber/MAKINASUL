@@ -57,7 +57,7 @@ export function Header() {
               </a>
             ))}
             <a 
-              href="https://wa.me/5551983433435" 
+              href={`https://wa.me/5551983433435?text=${encodeURIComponent('Olá! Gostaria de solicitar um orçamento. Podem me ajudar?')}`}
               target="_blank" 
               rel="noopener noreferrer"
             >
@@ -90,7 +90,7 @@ export function Header() {
             </a>
           ))}
           <a 
-            href="https://wa.me/5551983433435" 
+            href={`https://wa.me/5551983433435?text=${encodeURIComponent('Olá! Gostaria de solicitar um orçamento. Podem me ajudar?')}`}
             target="_blank" 
             rel="noopener noreferrer"
             className="pt-2"

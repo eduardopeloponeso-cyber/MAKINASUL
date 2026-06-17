@@ -196,7 +196,7 @@ export default function HomePage() {
                         {slide.subtitle}
                       </p>
                       <div className="flex flex-col sm:flex-row gap-3 justify-center lg:justify-start">
-                        <a href="https://wa.me/5551983433435" target="_blank" rel="noopener noreferrer">
+                        <a href={`https://wa.me/5551983433435?text=${encodeURIComponent(`Olá! Gostaria de solicitar um orçamento de ferramentas ${slide.brand}. Podem me ajudar?`)}`} target="_blank" rel="noopener noreferrer">
                           <Button
                             size="lg"
                             className="h-13 px-7 text-base font-semibold"
@@ -550,7 +550,7 @@ export default function HomePage() {
             </div>
 
             <div className="text-center mt-10">
-              <a href="https://wa.me/5551983433435" target="_blank" rel="noopener noreferrer">
+              <a href={`https://wa.me/5551983433435?text=${encodeURIComponent('Olá! Gostaria de consultar a disponibilidade de equipamentos para locação.')}`} target="_blank" rel="noopener noreferrer">
                 <Button variant="outline" size="lg" className="border-primary text-primary hover:bg-primary hover:text-white">
                   Consultar Disponibilidade
                 </Button>
@@ -565,7 +565,7 @@ export default function HomePage() {
             <h2 className="text-3xl md:text-4xl font-bold text-white mb-8">
               Precisando de ferramentas ou assistência técnica?
             </h2>
-            <a href="https://wa.me/5551983433435" target="_blank" rel="noopener noreferrer">
+            <a href={`https://wa.me/5551983433435?text=${encodeURIComponent('Olá! Gostaria de solicitar um orçamento de ferramentas ou assistência técnica. Podem me ajudar?')}`} target="_blank" rel="noopener noreferrer">
               <Button size="lg" className="bg-white text-destructive hover:bg-gray-100 h-14 px-10 text-lg font-bold shadow-lg">
                 Solicite um orçamento agora mesmo
               </Button>

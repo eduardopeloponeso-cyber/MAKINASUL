@@ -312,7 +312,7 @@ export default function CatalogPage() {
                             </Button>
                           </Link>
                           <a 
-                            href={`https://wa.me/5551983433435?text=${encodeURIComponent(`Olá, gostaria de solicitar cotação do produto: ${produto.nome} (${produto.codigo})`)}`}
+                            href={`https://wa.me/5551983433435?text=${encodeURIComponent(`Olá! Gostaria de solicitar cotação do produto *${produto.marca} ${produto.nome}* (Cód: ${produto.codigo}). Podem me ajudar?`)}`}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="block"
