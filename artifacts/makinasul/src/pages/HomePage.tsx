@@ -406,20 +406,24 @@ export default function HomePage() {
                 </p>
                 <div className="grid grid-cols-3 gap-3 mb-3">
                   {[
-                    { name: "Bosch", img: logoBosch },
-                    { name: "Skil", img: logoSkil },
-                    { name: "Dremel", img: logoDremel },
+                    { name: "Bosch", img: logoBosch, bg: "#0d0d0d" },
+                    { name: "Skil", img: logoSkil, bg: "#0d0d0d" },
+                    { name: "Dremel", img: logoDremel, bg: "#001f5b" },
                   ].map((brand) => (
                     <div
                       key={brand.name}
-                      className="border border-border rounded-lg p-3 h-20 flex items-center justify-center bg-gray-950 hover:border-primary/40 transition-colors cursor-default"
+                      className="border border-border rounded-lg h-28 flex items-center justify-center overflow-hidden transition-opacity hover:opacity-90 cursor-default"
+                      style={{ background: brand.bg }}
                     >
-                      <img src={brand.img} alt={brand.name} className="h-10 w-full object-contain" />
+                      <img src={brand.img} alt={brand.name} className="w-full h-full object-contain p-3" />
                     </div>
                   ))}
                 </div>
-                <div className="border border-border rounded-lg h-28 flex items-center justify-center bg-gray-950 hover:border-primary/40 transition-colors cursor-default">
-                  <img src={logoMakita} alt="Makita" className="h-14 w-full object-contain px-8" />
+                <div
+                  className="border border-border rounded-lg h-36 flex items-center justify-center overflow-hidden transition-opacity hover:opacity-90 cursor-default"
+                  style={{ background: "#0d0d0d" }}
+                >
+                  <img src={logoMakita} alt="Makita" className="w-full h-full object-contain p-5" />
                 </div>
               </div>
 
@@ -430,33 +434,38 @@ export default function HomePage() {
                 </p>
                 <div className="grid grid-cols-3 gap-3 mb-3">
                   {[
-                    { name: "DeWalt", img: logoDewalt },
-                    { name: "Stanley", img: logoStanley },
-                    { name: "Black+Decker", img: logoBlackDecker },
+                    { name: "DeWalt", img: logoDewalt, bg: "#0d0d0d" },
+                    { name: "Stanley", img: logoStanley, bg: "#f5c400" },
+                    { name: "Black+Decker", img: logoBlackDecker, bg: "#0d0d0d" },
                   ].map((brand) => (
                     <div
                       key={brand.name}
-                      className="border border-border rounded-lg p-3 h-20 flex items-center justify-center bg-gray-950 hover:border-primary/40 transition-colors cursor-default"
+                      className="border border-border rounded-lg h-28 flex items-center justify-center overflow-hidden transition-opacity hover:opacity-90 cursor-default"
+                      style={{ background: brand.bg }}
                     >
-                      <img src={brand.img} alt={brand.name} className="h-10 w-full object-contain" />
+                      <img src={brand.img} alt={brand.name} className="w-full h-full object-contain p-3" />
                     </div>
                   ))}
                 </div>
                 <div className="grid grid-cols-2 gap-3 mb-3">
                   {[
-                    { name: "Redescor", img: logoRedescor },
-                    { name: "Kadesh", img: logoKadesh },
+                    { name: "Redescor", img: logoRedescor, bg: "#ffffff" },
+                    { name: "Kadesh", img: logoKadesh, bg: "#0d0d0d" },
                   ].map((brand) => (
                     <div
                       key={brand.name}
-                      className="border border-border rounded-lg p-3 h-20 flex items-center justify-center bg-gray-950 hover:border-primary/40 transition-colors cursor-default"
+                      className="border border-border rounded-lg h-28 flex items-center justify-center overflow-hidden transition-opacity hover:opacity-90 cursor-default"
+                      style={{ background: brand.bg }}
                     >
-                      <img src={brand.img} alt={brand.name} className="h-10 w-full object-contain" />
+                      <img src={brand.img} alt={brand.name} className="w-full h-full object-contain p-4" />
                     </div>
                   ))}
                 </div>
-                <div className="border border-border rounded-lg h-28 flex items-center justify-center bg-gray-950 hover:border-primary/40 transition-colors cursor-default">
-                  <img src={logoTyrolit} alt="Tyrolit" className="h-14 w-full object-contain px-8" />
+                <div
+                  className="border border-border rounded-lg h-36 flex items-center justify-center overflow-hidden transition-opacity hover:opacity-90 cursor-default"
+                  style={{ background: "#0a0a1a" }}
+                >
+                  <img src={logoTyrolit} alt="Tyrolit" className="w-full h-full object-contain p-5" />
                 </div>
               </div>
             </div>
