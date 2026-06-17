@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import imgEsmerilhadeiraMakita from "@assets/image_1781624728096.png";
+import sealRevendaPro from "@assets/image_1781696340415.png";
 import { Link } from "wouter";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
@@ -33,7 +34,8 @@ const HERO_SLIDES = [
     bgTo: "#3d0012",
     accentColor: "#e4003a",
     brand: "Makita",
-    productImg: "https://fi.makitamedia.com/images/3_Makita/301_machines/3011_a_GS1/30120_JPG_zoom/DHP487_C2L0.jpg",
+    brandLines: ["maki", "ta"],
+    logoImg: null as string | null,
     title: "Distribuidor e Assistência Técnica Autorizada Makita",
     subtitle: "Ferramentas profissionais de alto desempenho em Porto Alegre e Região Metropolitana.",
   },
@@ -41,28 +43,31 @@ const HERO_SLIDES = [
     bgFrom: "#00111f",
     bgTo: "#00274a",
     accentColor: "#005691",
-    brand: "Bosch Professional",
-    productImg: "https://media.bosch-pt.com/image/upload/f_auto,q_auto/v1/product-master/full/06019H5370_001.jpg",
+    brand: "Bosch",
+    brandLines: ["bos", "ch"],
+    logoImg: null as string | null,
     title: "Ferramentas Bosch Professional",
     subtitle: "Máxima potência e precisão para os profissionais mais exigentes.",
   },
   {
-    bgFrom: "#0d1117",
-    bgTo: "#1a2333",
-    accentColor: "#e4003a",
-    brand: "Assistência Técnica",
-    productImg: "https://fi.makitamedia.com/images/3_Makita/301_machines/3011_a_GS1/30120_JPG_zoom/DHR242_C2L0.jpg",
-    title: "Assistência Técnica Especializada",
-    subtitle: "Diagnóstico preciso, peças originais e garantia de serviço. Técnicos certificados pelos fabricantes.",
+    bgFrom: "#0a0a1a",
+    bgTo: "#0d1a2e",
+    accentColor: "#00b4d8",
+    brand: "Tyrolit",
+    brandLines: ["tyro", "lit"],
+    logoImg: null as string | null,
+    title: "Abrasivos Tyrolit",
+    subtitle: "A linha premium de discos, rebolos e acessórios para corte, desbaste e polimento profissional.",
   },
   {
-    bgFrom: "#111827",
-    bgTo: "#1f2d3d",
-    accentColor: "#005691",
-    brand: "Locação",
-    productImg: "https://fi.makitamedia.com/images/3_Makita/301_machines/3011_a_GS1/30120_JPG_zoom/DGA519_C2L0.jpg",
-    title: "Locação de Equipamentos",
-    subtitle: "O equipamento certo para sua demanda específica, quando e onde precisar.",
+    bgFrom: "#0d0d0d",
+    bgTo: "#1a1a1a",
+    accentColor: "#e4003a",
+    brand: "Makinasul",
+    brandLines: [] as string[],
+    logoImg: sealRevendaPro as string | null,
+    title: "Revenda Pro Especialista Makita",
+    subtitle: "Credenciada como Revenda Pro Especialista Makita em Porto Alegre e Região Metropolitana.",
   },
 ];
 
@@ -182,20 +187,31 @@ export default function HomePage() {
                       </div>
                     </div>
 
-                    {/* Right: product image */}
-                    <div className="lg:w-1/2 flex justify-center lg:justify-end z-10">
-                      <div className="relative">
-                        <div
-                          className="absolute inset-0 rounded-full blur-3xl opacity-20 scale-110"
-                          style={{ background: slide.accentColor }}
-                        />
+                    {/* Right: brand visual */}
+                    <div className="lg:w-1/2 flex items-center justify-center lg:justify-end z-10 overflow-hidden">
+                      {slide.logoImg ? (
                         <img
-                          src={slide.productImg}
-                          alt={slide.title}
-                          className="relative h-52 md:h-72 lg:h-[380px] w-auto object-contain drop-shadow-2xl"
-                          style={{ filter: "drop-shadow(0 20px 40px rgba(0,0,0,0.5))" }}
+                          src={slide.logoImg}
+                          alt={slide.brand}
+                          className="w-auto max-w-[400px] lg:max-w-[520px] max-h-[340px] lg:max-h-[500px] object-contain"
+                          style={{ filter: "drop-shadow(0 0 80px rgba(255,255,255,0.12))" }}
                         />
-                      </div>
+                      ) : (
+                        <div className="text-right select-none leading-none font-black uppercase tracking-tighter" style={{ color: slide.accentColor }}>
+                          {slide.brandLines.map((line, li) => (
+                            <div
+                              key={li}
+                              style={{
+                                fontSize: "clamp(5rem, 13vw, 11rem)",
+                                opacity: li === 0 ? 0.95 : 0.8,
+                                textShadow: `0 0 120px ${slide.accentColor}55`,
+                              }}
+                            >
+                              {line}
+                            </div>
+                          ))}
+                        </div>
+                      )}
                     </div>
 
                   </div>
