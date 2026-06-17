@@ -82,12 +82,12 @@ const HERO_SLIDES = [
 ];
 
 const FEATURED_CODES = [
-  "DHP487",
+  "DHP484",
   "DGA519",
   "DHR242",
-  "GSB 18V-55",
-  "GWS 18V-10",
-  "GBH 18V-26",
+  "DTD152",
+  "DHS680",
+  "DJR187",
 ];
 
 const LOCACAO_ITEMS = [
@@ -120,6 +120,26 @@ const LOCACAO_ITEMS = [
     img: "https://fi.makitamedia.com/images/3_Makita/301_machines/3011_a_GS1/30120_JPG_zoom/DHS680_C2L0.jpg",
   },
 ];
+
+function BrandCard({ img, name, bg, glow, size = "sm" }: {
+  img: string; name: string; bg: string; glow: string; size?: "sm" | "lg";
+}) {
+  const [hovered, setHovered] = useState(false);
+  return (
+    <div
+      className={`border rounded-lg flex items-center justify-center overflow-hidden transition-all duration-300 cursor-default ${size === "lg" ? "h-36" : "h-28"}`}
+      style={{
+        background: bg,
+        boxShadow: hovered ? `0 0 32px 8px ${glow}44` : "0 0 0 0 transparent",
+        borderColor: hovered ? `${glow}cc` : "hsl(var(--border))",
+      }}
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+    >
+      <img src={img} alt={name} className={`w-full h-full object-contain ${size === "lg" ? "p-5" : "p-3"}`} />
+    </div>
+  );
+}
 
 export default function HomePage() {
   const [currentSlide, setCurrentSlide] = useState(0);
@@ -288,7 +308,7 @@ export default function HomePage() {
             <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-10 gap-4">
               <div>
                 <h2 className="text-2xl lg:text-3xl font-bold text-foreground">Produtos em Destaque</h2>
-                <p className="text-muted-foreground mt-1">Ferramentas Makita e Bosch selecionadas</p>
+                <p className="text-muted-foreground mt-1">Ferramentas Makita selecionadas</p>
               </div>
               <Link href="/catalogo">
                 <Button variant="outline" className="border-primary text-primary hover:bg-primary hover:text-white shrink-0">
@@ -406,25 +426,14 @@ export default function HomePage() {
                 </p>
                 <div className="grid grid-cols-3 gap-3 mb-3">
                   {[
-                    { name: "Bosch", img: logoBosch, bg: "#0d0d0d" },
-                    { name: "Skil", img: logoSkil, bg: "#0d0d0d" },
-                    { name: "Dremel", img: logoDremel, bg: "#001f5b" },
-                  ].map((brand) => (
-                    <div
-                      key={brand.name}
-                      className="border border-border rounded-lg h-28 flex items-center justify-center overflow-hidden transition-opacity hover:opacity-90 cursor-default"
-                      style={{ background: brand.bg }}
-                    >
-                      <img src={brand.img} alt={brand.name} className="w-full h-full object-contain p-3" />
-                    </div>
+                    { name: "Bosch", img: logoBosch, bg: "#0d0d0d", glow: "#cc0000" },
+                    { name: "Skil", img: logoSkil, bg: "#0d0d0d", glow: "#e8001d" },
+                    { name: "Dremel", img: logoDremel, bg: "#001f5b", glow: "#4a90e2" },
+                  ].map((b) => (
+                    <BrandCard key={b.name} img={b.img} name={b.name} bg={b.bg} glow={b.glow} />
                   ))}
                 </div>
-                <div
-                  className="border border-border rounded-lg h-36 flex items-center justify-center overflow-hidden transition-opacity hover:opacity-90 cursor-default"
-                  style={{ background: "#0d0d0d" }}
-                >
-                  <img src={logoMakita} alt="Makita" className="w-full h-full object-contain p-5" />
-                </div>
+                <BrandCard img={logoMakita} name="Makita" bg="#0d0d0d" glow="#e4003a" size="lg" />
               </div>
 
               {/* Marcas Parceiras */}
@@ -434,39 +443,22 @@ export default function HomePage() {
                 </p>
                 <div className="grid grid-cols-3 gap-3 mb-3">
                   {[
-                    { name: "DeWalt", img: logoDewalt, bg: "#0d0d0d" },
-                    { name: "Stanley", img: logoStanley, bg: "#f5c400" },
-                    { name: "Black+Decker", img: logoBlackDecker, bg: "#0d0d0d" },
-                  ].map((brand) => (
-                    <div
-                      key={brand.name}
-                      className="border border-border rounded-lg h-28 flex items-center justify-center overflow-hidden transition-opacity hover:opacity-90 cursor-default"
-                      style={{ background: brand.bg }}
-                    >
-                      <img src={brand.img} alt={brand.name} className="w-full h-full object-contain p-3" />
-                    </div>
+                    { name: "DeWalt", img: logoDewalt, bg: "#0d0d0d", glow: "#ffcd00" },
+                    { name: "Stanley", img: logoStanley, bg: "#f5c400", glow: "#f5c400" },
+                    { name: "Black+Decker", img: logoBlackDecker, bg: "#0d0d0d", glow: "#e07820" },
+                  ].map((b) => (
+                    <BrandCard key={b.name} img={b.img} name={b.name} bg={b.bg} glow={b.glow} />
                   ))}
                 </div>
                 <div className="grid grid-cols-2 gap-3 mb-3">
                   {[
-                    { name: "Redescor", img: logoRedescor, bg: "#ffffff" },
-                    { name: "Kadesh", img: logoKadesh, bg: "#0d0d0d" },
-                  ].map((brand) => (
-                    <div
-                      key={brand.name}
-                      className="border border-border rounded-lg h-28 flex items-center justify-center overflow-hidden transition-opacity hover:opacity-90 cursor-default"
-                      style={{ background: brand.bg }}
-                    >
-                      <img src={brand.img} alt={brand.name} className="w-full h-full object-contain p-4" />
-                    </div>
+                    { name: "Redescor", img: logoRedescor, bg: "#ffffff", glow: "#2a7a30" },
+                    { name: "Kadesh", img: logoKadesh, bg: "#0d0d0d", glow: "#8b0000" },
+                  ].map((b) => (
+                    <BrandCard key={b.name} img={b.img} name={b.name} bg={b.bg} glow={b.glow} />
                   ))}
                 </div>
-                <div
-                  className="border border-border rounded-lg h-36 flex items-center justify-center overflow-hidden transition-opacity hover:opacity-90 cursor-default"
-                  style={{ background: "#0a0a1a" }}
-                >
-                  <img src={logoTyrolit} alt="Tyrolit" className="w-full h-full object-contain p-5" />
-                </div>
+                <BrandCard img={logoTyrolit} name="Tyrolit" bg="#0a0a1a" glow="#00b4d8" size="lg" />
               </div>
             </div>
           </div>
