@@ -106,7 +106,7 @@ export default function ProductPage() {
 
               <div className="mt-10 pt-6 border-t border-border">
                 <a 
-                  href={`https://wa.me/5551991353737?text=${encodeURIComponent(`Olá, gostaria de mais informações sobre o produto ${produto.nome}`)}`}
+                  href={`https://wa.me/5551983433435?text=${encodeURIComponent(`Olá, gostaria de mais informações sobre o produto ${produto.nome}`)}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="block"

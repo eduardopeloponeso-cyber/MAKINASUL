@@ -57,7 +57,7 @@ export function Header() {
               </a>
             ))}
             <a 
-              href="https://wa.me/5551991353737" 
+              href="https://wa.me/5551983433435" 
               target="_blank" 
               rel="noopener noreferrer"
             >
@@ -90,7 +90,7 @@ export function Header() {
             </a>
           ))}
           <a 
-            href="https://wa.me/5551991353737" 
+            href="https://wa.me/5551983433435" 
             target="_blank" 
             rel="noopener noreferrer"
             className="pt-2"
