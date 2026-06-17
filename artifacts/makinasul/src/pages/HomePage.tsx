@@ -1,6 +1,16 @@
 import { useState, useEffect } from "react";
 import imgEsmerilhadeiraMakita from "@assets/image_1781624728096.png";
 import sealRevendaPro from "@assets/image_1781696340415.png";
+import logoMakita from "@assets/image_1781697009322.png";
+import logoBosch from "@assets/image_1781697122537.png";
+import logoTyrolit from "@assets/image_1781697149751.png";
+import logoDremel from "@assets/image_1781697192123.png";
+import logoSkil from "@assets/image_1781697210676.png";
+import logoDewalt from "@assets/image_1781697225947.png";
+import logoStanley from "@assets/image_1781697266058.png";
+import logoBlackDecker from "@assets/image_1781697284561.png";
+import logoRedescor from "@assets/image_(3)_1781697352793.jpg";
+import logoKadesh from "@assets/image_1781697379912.png";
 import { Link } from "wouter";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
@@ -34,18 +44,18 @@ const HERO_SLIDES = [
     bgTo: "#3d0012",
     accentColor: "#e4003a",
     brand: "Makita",
-    brandLines: ["maki", "ta"],
-    logoImg: null as string | null,
+    brandLines: [] as string[],
+    logoImg: logoMakita as string | null,
     title: "Distribuidor e Assistência Técnica Autorizada Makita",
     subtitle: "Ferramentas profissionais de alto desempenho em Porto Alegre e Região Metropolitana.",
   },
   {
     bgFrom: "#00111f",
     bgTo: "#00274a",
-    accentColor: "#005691",
-    brand: "Bosch",
-    brandLines: ["bos", "ch"],
-    logoImg: null as string | null,
+    accentColor: "#cc0000",
+    brand: "Bosch Professional",
+    brandLines: [] as string[],
+    logoImg: logoBosch as string | null,
     title: "Ferramentas Bosch Professional",
     subtitle: "Máxima potência e precisão para os profissionais mais exigentes.",
   },
@@ -54,8 +64,8 @@ const HERO_SLIDES = [
     bgTo: "#0d1a2e",
     accentColor: "#00b4d8",
     brand: "Tyrolit",
-    brandLines: ["tyro", "lit"],
-    logoImg: null as string | null,
+    brandLines: [] as string[],
+    logoImg: logoTyrolit as string | null,
     title: "Abrasivos Tyrolit",
     subtitle: "A linha premium de discos, rebolos e acessórios para corte, desbaste e polimento profissional.",
   },
@@ -395,17 +405,21 @@ export default function HomePage() {
                   Marcas Autorizadas
                 </p>
                 <div className="grid grid-cols-3 gap-3 mb-3">
-                  {["BOSCH", "SKIL", "DREMEL"].map((brand) => (
+                  {[
+                    { name: "Bosch", img: logoBosch },
+                    { name: "Skil", img: logoSkil },
+                    { name: "Dremel", img: logoDremel },
+                  ].map((brand) => (
                     <div
-                      key={brand}
-                      className="border border-border rounded-lg py-5 flex items-center justify-center bg-white hover:border-primary/40 transition-colors cursor-default"
+                      key={brand.name}
+                      className="border border-border rounded-lg p-3 h-20 flex items-center justify-center bg-gray-950 hover:border-primary/40 transition-colors cursor-default"
                     >
-                      <span className="font-bold text-sm tracking-widest text-foreground">{brand}</span>
+                      <img src={brand.img} alt={brand.name} className="h-10 w-full object-contain" />
                     </div>
                   ))}
                 </div>
-                <div className="border border-border rounded-lg py-12 flex items-center justify-center bg-white hover:border-primary/40 transition-colors cursor-default">
-                  <span className="font-black text-4xl tracking-[0.15em] text-foreground">MAKITA</span>
+                <div className="border border-border rounded-lg h-28 flex items-center justify-center bg-gray-950 hover:border-primary/40 transition-colors cursor-default">
+                  <img src={logoMakita} alt="Makita" className="h-14 w-full object-contain px-8" />
                 </div>
               </div>
 
@@ -415,27 +429,34 @@ export default function HomePage() {
                   Marcas Parceiras
                 </p>
                 <div className="grid grid-cols-3 gap-3 mb-3">
-                  {["DEWALT", "STANLEY", "BLACK+DECKER"].map((brand) => (
+                  {[
+                    { name: "DeWalt", img: logoDewalt },
+                    { name: "Stanley", img: logoStanley },
+                    { name: "Black+Decker", img: logoBlackDecker },
+                  ].map((brand) => (
                     <div
-                      key={brand}
-                      className="border border-border rounded-lg py-5 flex items-center justify-center bg-white hover:border-primary/40 transition-colors cursor-default"
+                      key={brand.name}
+                      className="border border-border rounded-lg p-3 h-20 flex items-center justify-center bg-gray-950 hover:border-primary/40 transition-colors cursor-default"
                     >
-                      <span className="font-bold text-xs tracking-wide text-foreground text-center leading-tight">{brand}</span>
+                      <img src={brand.img} alt={brand.name} className="h-10 w-full object-contain" />
                     </div>
                   ))}
                 </div>
-                <div className="grid grid-cols-3 gap-3 mb-3">
-                  {["INDUSTRIAL", "BRACOL", "KADESH"].map((brand) => (
+                <div className="grid grid-cols-2 gap-3 mb-3">
+                  {[
+                    { name: "Redescor", img: logoRedescor },
+                    { name: "Kadesh", img: logoKadesh },
+                  ].map((brand) => (
                     <div
-                      key={brand}
-                      className="border border-border rounded-lg py-5 flex items-center justify-center bg-white hover:border-primary/40 transition-colors cursor-default"
+                      key={brand.name}
+                      className="border border-border rounded-lg p-3 h-20 flex items-center justify-center bg-gray-950 hover:border-primary/40 transition-colors cursor-default"
                     >
-                      <span className="font-bold text-xs tracking-wide text-foreground text-center leading-tight">{brand}</span>
+                      <img src={brand.img} alt={brand.name} className="h-10 w-full object-contain" />
                     </div>
                   ))}
                 </div>
-                <div className="border border-border rounded-lg py-12 flex items-center justify-center bg-white hover:border-primary/40 transition-colors cursor-default">
-                  <span className="font-black text-4xl tracking-[0.15em] text-foreground">TYROLIT</span>
+                <div className="border border-border rounded-lg h-28 flex items-center justify-center bg-gray-950 hover:border-primary/40 transition-colors cursor-default">
+                  <img src={logoTyrolit} alt="Tyrolit" className="h-14 w-full object-contain px-8" />
                 </div>
               </div>
             </div>
